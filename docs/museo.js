@@ -10,7 +10,7 @@ modal.addEventListener('click',e=>{
 if(location.protocol==='file:'){
  for(const link of document.querySelectorAll('[data-dest]')){
   if(link.dataset.dest==='meridiano'){link.href='https://martincerda17.github.io/meridiano/'+link.hash;continue}
-  link.href='../../Mesozoico/docs/index.html'+link.hash
+  link.href='../../'+(location.pathname.includes('MuseoDeMundos-v2')?'Mesozoico-v2':'Mesozoico')+'/docs/index.html'+link.hash
  }
 }
 const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d')

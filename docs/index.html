@@ -9,7 +9,7 @@
 <meta property="og:title" content="Museo de Mundos">
 <meta property="og:image" content="https://martincerda17.github.io/mesozoico.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230a171f'/%3E%3Ccircle cx='18' cy='18' r='12' fill='none' stroke='%23ffda91' stroke-width='2'/%3E%3Cpath d='M12 25L15 15L24 10L21 21Z' fill='%23ffda91'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="museo.css">
+<link rel="stylesheet" href="museo.css?v=2">
 </head>
 <body id="inicio">
 <svg class="symbols" aria-hidden="true"><defs>
@@ -31,7 +31,7 @@
  <p>Dos salas para descubrir el planeta y a quienes lo habitaron.</p></div>
  <div class="cards">
   <a class="card dino" data-dest="mesozoico" href="mesozoico/">
-   <img src="mesozoico.jpg" alt="Un Tyrannosaurus rex caminando a la orilla de un río" fetchpriority="high">
+   <img src="mesozoico.jpg?v=2" alt="Un Tyrannosaurus rex ruge a la orilla de un río" fetchpriority="high">
    <div class="upper"><span>Sala 01</span><span>Paleontología</span></div>
    <div class="caption"><h2>Mesozoico</h2>
     <p>Camina entre dinosaurios, descubre sus huellas en el tiempo y observa cómo se movían.</p>
@@ -43,6 +43,13 @@
    <div class="caption"><h2>Meridiano</h2>
     <p>Gira la Tierra, explora cada país y sigue el viaje de los productos que llegan a tu casa.</p>
     <span class="go">Entrar a la sala <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
+  </a>
+  <a class="card times" data-dest="meridiano" href="meridiano/#dinos">
+   <div class="world" aria-hidden="true"><div class="ring"><i class="brachio"></i><i class="allo"></i><i class="stego"></i><i class="diplo"></i><i class="brachio"></i><i class="allo"></i><i class="stego"></i><i class="diplo"></i></div></div>
+   <div class="upper"><span>Dinosaurios + mapamundi</span></div>
+   <div class="caption"><h2>Mapa de dinosaurios</h2>
+    <p>Encuentra el lugar de sus fósiles y regresa en el tiempo, hasta cuando los continentes estaban juntos.</p>
+    <span class="go">Abrir el mapa <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
   </a>
  </div>
  </section>
@@ -66,5 +73,5 @@
  <p>Las salas son gratuitas y se pueden explorar sin cuenta. Necesitas un navegador con gráficos 3D. Las fuentes se consultan dentro de cada sala.</p>
  <a href="#clase">Ver las actividades <svg><use href="#arrow"/></svg></a>
 </dialog>
-<script src="museo.js"></script>
+<script src="museo.js?v=2"></script>
 </body></html>

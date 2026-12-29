@@ -118,7 +118,38 @@ dialog a{gap:9px;font-weight:650;margin-top:20px;width:max-content}
  *{transition:none!important}
  .card:hover img{transform:scale(1.025) translateY(-6%)}
 }
-.dino img{object-position:72% 50%}
+.dino img{height:100%;object-position:60% 50%;transform:scale(1.02)}
+.card.dino:hover img{transform:scale(1.07)}
+/* Mapa de dinosaurios: caminan sobre la Tierra de hace 150 millones de años */
+.times{--accent:#b9ebc3;--shade:6,17,29;--r:clamp(300px,31vw,430px);--w:calc(var(--r)*.46);grid-column:1/-1;min-height:clamp(340px,29vw,420px);background:radial-gradient(circle at 76% 96%,#123c63,#0a2036 38%,#06111d 72%)}
+.card.times:before{background:linear-gradient(90deg,rgb(var(--shade)) 6%,rgba(var(--shade),.72) 34%,transparent 56%)}
+.times .caption{max-width:min(47%,540px);margin-top:46px}
+.world{position:absolute;z-index:-2;left:73%;top:calc(var(--r)*.41 + var(--r));width:0;height:0}
+.world:before{content:'';position:absolute;width:calc(var(--r)*2.32);aspect-ratio:1800/1250;left:calc(var(--r)*-1.16);top:calc(var(--r)*-1.16);background:url(tierra-jurasica.webp) 0 0/100% 100%}
+.ring{position:absolute;animation:turn 74s linear infinite}
+.ring i{--h:calc(var(--w)*var(--s)*.65);position:absolute;width:calc(var(--w)*var(--s));height:var(--h);left:calc(var(--w)*var(--s)*var(--x)*-1);top:calc(var(--h)*var(--y)*-1);transform-origin:calc(var(--x)*100%) calc(var(--y)*100%);transform:rotate(var(--a)) translateY(calc(var(--r)*-.994));background-size:400% 400%;animation:walkx calc(var(--t)/4) steps(4,jump-none) infinite,walky var(--t) steps(4,jump-none) infinite;filter:drop-shadow(0 0 5px #ffe9c266)}
+.brachio{--s:1.16;--x:.472;--y:.927;--t:1.24s;background-image:url(dinos/brachiosaurus.webp)}
+.allo{--s:.88;--x:.577;--y:.751;--t:1.09s;background-image:url(dinos/allosaurus.webp)}
+.stego{--s:.84;--x:.503;--y:.782;--t:1.07s;background-image:url(dinos/stegosaurus.webp)}
+.diplo{--s:1.3;--x:.556;--y:.638;--t:1.3s;background-image:url(dinos/diplodocus.webp)}
+.ring i:nth-child(1){--a:-6deg}.ring i:nth-child(2){--a:-45deg}.ring i:nth-child(3){--a:-83deg}.ring i:nth-child(4){--a:-132deg}
+.ring i:nth-child(5){--a:-185deg}.ring i:nth-child(6){--a:-226deg}.ring i:nth-child(7){--a:-264deg}.ring i:nth-child(8){--a:-313deg}
+@keyframes turn{to{transform:rotate(1turn)}}
+@keyframes walkx{from{background-position-x:0}to{background-position-x:100%}}
+@keyframes walky{from{background-position-y:0}to{background-position-y:100%}}
+@media(max-width:1100px){
+ .dino img{object-position:76% 50%}
+ .times .caption{max-width:39%}
+ .world{left:77%}
+}
 @media(max-width:730px){
- .dino img{height:79%;object-position:80% center}
+ .dino img{height:84%;object-position:60% 50%}
+ .times{--r:clamp(215px,66vw,330px);min-height:clamp(440px,118vw,560px)}
+ .card.times:before{background:linear-gradient(transparent 38%,rgba(var(--shade),.86) 62%,rgb(var(--shade)) 82%)}
+ .times .caption{max-width:none}
+ .world{left:52%;top:calc(var(--r)*1.52)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ring,.ring i{animation:none}
+ .card.dino:hover img{transform:scale(1.02)}
 }
