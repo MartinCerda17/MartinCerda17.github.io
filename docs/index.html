@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b171f">
+<title>Museo de Mundos · Salas interactivas</title>
+<meta name="description" content="Viaja entre dinosaurios y recorre la Tierra en 3D. Un museo interactivo en español para descubrir en familia o en clase.">
+<meta property="og:title" content="Museo de Mundos">
+<meta property="og:image" content="https://martincerda17.github.io/mesozoico.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230a171f'/%3E%3Ccircle cx='18' cy='18' r='12' fill='none' stroke='%23ffda91' stroke-width='2'/%3E%3Cpath d='M12 25L15 15L24 10L21 21Z' fill='%23ffda91'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="museo.css">
+</head>
+<body id="inicio">
+<svg class="symbols" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 0 2.9 9.1L24 12l-9.1 2.9L12 24l-2.9-9.1L0 12l9.1-2.9Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="logo" viewBox="0 0 48 48"><g stroke-width="1.65"><circle cx="24" cy="24" r="17.5"/><path d="M24 1v10m0 26v10M1 24h10m26 0h10"/><path d="m33 14-5.2 13.8L15 34l5.2-13.8Z"/><path d="m33 14-5.2 13.8-7.6-7.6Z" fill="currentColor"/></g></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="m2 4 2-.5c3-.5 6 .7 8 2.5 2-1.8 5-3 8-2.5l2 .5v15c-3-1-7-1-10 1.5C9 18 5 18 2 19Zm10 2v14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<canvas aria-hidden="true" id="sky"></canvas>
+<header>
+ <a href="#inicio" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Museo de Mundos</a>
+ <nav aria-label="Menú"><a class="now" href="#salas">Salas</a><a href="#clase"><svg aria-hidden="true"><use href="#book"/></svg>En clase</a><button type="button" id="about">El museo</button></nav>
+</header>
+<main>
+ <section id="salas">
+ <div class="intro"><div class="kicker"><svg><use href="#star"/></svg>Exploraciones en 3D<svg><use href="#star"/></svg></div>
+ <h1>¿A dónde viajamos <em>hoy?</em></h1>
+ <p>Dos salas para descubrir el planeta y a quienes lo habitaron.</p></div>
+ <div class="cards">
+  <a class="card dino" data-dest="mesozoico" href="mesozoico/">
+   <img src="mesozoico.jpg" alt="Un Tyrannosaurus rex caminando a la orilla de un río" fetchpriority="high">
+   <div class="upper"><span>Sala 01</span><span>Paleontología</span></div>
+   <div class="caption"><h2>Mesozoico</h2>
+    <p>Camina entre dinosaurios, descubre sus huellas en el tiempo y observa cómo se movían.</p>
+    <span class="go">Entrar a la sala <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
+  </a>
+  <a class="card globe" data-dest="meridiano" href="meridiano/">
+   <img src="meridiano.jpg" alt="Vista de América en el globo terrestre de Meridiano" fetchpriority="high">
+   <div class="upper"><span>Sala 02</span><span>Geografía y economía</span></div>
+   <div class="caption"><h2>Meridiano</h2>
+    <p>Gira la Tierra, explora cada país y sigue el viaje de los productos que llegan a tu casa.</p>
+    <span class="go">Entrar a la sala <svg aria-hidden="true"><use href="#arrow"/></svg></span></div>
+  </a>
+ </div>
+ </section>
+ <section id="clase">
+  <div class="classintro"><h2>Para la clase</h2><p>Elige una pregunta y explórenla juntos.</p></div>
+  <div class="links">
+   <a data-dest="mesozoico" href="mesozoico/#clase"><small>Reto de dinosaurios</small><b>¿Reconocen a estos cinco dinosaurios?</b><svg><use href="#arrow"/></svg></a>
+   <a data-dest="mesozoico" href="mesozoico/#comparar"><small>Comparar tamaños</small><b>¿Quién era más largo que un T. rex?</b><svg><use href="#arrow"/></svg></a>
+   <a data-dest="meridiano" href="meridiano/#comercio/MEX/080440/exp"><small>Rutas de comercio</small><b>¿A dónde viajan los aguacates de México?</b><svg><use href="#arrow"/></svg></a>
+   <a data-dest="meridiano" href="meridiano/#comercio/CHL/283691/exp/CHL-CHN/2017"><small>Línea del tiempo</small><b>¿Cuánto carbonato de litio viaja de Chile a China?</b><svg><use href="#arrow"/></svg></a>
+  </div>
+ </section>
+</main>
+<footer><a href="#inicio"><svg><use href="#logo"/></svg>Museo de Mundos</a><div><a href="https://github.com/MartinCerda17/MartinCerda17.github.io">GitHub</a><a href="LICENCIAS.txt">Créditos</a></div></footer>
+<dialog id="note" aria-labelledby="note-title">
+ <form method="dialog"><button aria-label="Cerrar"><svg><use href="#cross"/></svg></button></form>
+ <svg class="emblem"><use href="#logo"/></svg>
+ <h2 id="note-title">Un museo para preguntar</h2>
+ <p>Este es el museo que nos habría gustado visitar de niños. Puedes detener el paso de un dinosaurio, mirar sus dientes de cerca o seguir la ruta de un aguacate por el planeta.</p>
+ <p>Entra a una sala y elige qué investigar. Si estás con tu grupo, prueben a responder una pregunta antes de buscar las pistas.</p>
+ <p>Las salas son gratuitas y se pueden explorar sin cuenta. Necesitas un navegador con gráficos 3D. Las fuentes se consultan dentro de cada sala.</p>
+ <a href="#clase">Ver las actividades <svg><use href="#arrow"/></svg></a>
+</dialog>
+<script src="museo.js"></script>
+</body></html>
