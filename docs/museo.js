@@ -7,11 +7,10 @@ modal.addEventListener('click',e=>{
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close()
  }
 })
+// Con las tres carpetas juntas, el museo completo se recorre sin conexión.
 if(location.protocol==='file:'){
- for(const link of document.querySelectorAll('[data-dest]')){
-  if(link.dataset.dest==='meridiano'){link.href='https://martincerda17.github.io/meridiano/'+link.hash;continue}
-  link.href='../../'+(location.pathname.includes('MuseoDeMundos-v2')?'Mesozoico-v2':'Mesozoico')+'/docs/index.html'+link.hash
- }
+ const rooms={meridiano:'Meridiano',mesozoico:'Mesozoico'}
+ for(const link of document.querySelectorAll('[data-dest]'))link.href='../../'+rooms[link.dataset.dest]+'/docs/index.html'+link.hash
 }
 const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
