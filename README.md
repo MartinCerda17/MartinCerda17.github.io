@@ -23,6 +23,7 @@ Con Node.js 22 y Chrome instalados: `npm ci`, `npm run build` y `npm test`. Si C
 | --- | --- |
 | `npm run build` | Compila `src` en `docs` |
 | `npm test` | Recorrido con ratón, dedo y teclado, una visita por las cuatro salas, tamaños de pantalla, sonido, peso, enlaces y fluidez. Tarda alrededor de un minuto |
+| `URL=https://martincerda17.github.io/ npm test -- enlaces visita recorrido` | Lo mismo, pero contra el sitio publicado. Conviene después de cada publicación |
 | `node taller/fotos.mjs` | Retrata las esferas y la imagen que se comparte en redes. Después hay que compilar |
 | `npm run voces` | Dice qué historias tienen voz, cuáles faltan y cuántos créditos quedan. No gasta |
 

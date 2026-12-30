@@ -1,24 +1,24 @@
-// Una visita por las cuatro salas: cada bienvenida suena una sola vez, y nunca a quien no la quiere. Usa las carpetas vecinas.
+// Una visita por las cuatro salas: cada bienvenida suena una sola vez, y nunca a quien no la quiere. Usa las carpetas vecinas o, con URL, el sitio publicado.
 import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
 import { assert, espera, fin } from './base.mjs'
 const CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica' }, TIPO = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', m4a: 'audio/mp4' }
-for (const c of Object.values(CARPETA)) if (!fs.existsSync(`../${c}/docs/index.html`)) fin('sin la carpeta ' + c)
+for (const c of Object.values(CARPETA)) if (!process.env.URL && !fs.existsSync(`../${c}/docs/index.html`)) fin('sin la carpeta ' + c)
 // Las mismas rutas que en línea: la portada en la raíz y cada sala en su carpeta.
 const servidor = http.createServer((q, r) => {
   const [, a, ...z] = decodeURIComponent(new URL(q.url, 'http://x').pathname).split('/'), f = path.resolve(CARPETA[a] ? `../${CARPETA[a]}/docs` : 'docs', (CARPETA[a] ? z.join('/') : [a, ...z].join('/')) || 'index.html')
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end() }
   r.writeHead(200, { 'content-type': TIPO[f.split('.').pop()] || 'application/octet-stream', 'content-length': fs.statSync(f).size }); fs.createReadStream(f).pipe(r)
 })
-await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok)); const U = `http://localhost:${servidor.address().port}/`
+await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok)); const U = process.env.URL || `http://localhost:${servidor.address().port}/`
 // La regla real de Chrome: sin un toque, nada suena.
 const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=document-user-activation-required'] }); process.on('exit', () => chrome.process()?.kill('SIGKILL'))
 const errores = []
 // Cada persona llega con el navegador limpio. Se pregunta sin «gesto», porque las consultas de puppeteer cuentan como un toque.
 async function persona() {
-  const x = await chrome.createBrowserContext(), p = await x.newPage(), c = await p.createCDPSession(); await p.setViewport({ width: 1280, height: 720 }); p.on('pageerror', (e) => errores.push(e.message))
+  const x = await chrome.createBrowserContext(), p = await x.newPage(), c = await p.createCDPSession(); await p.setViewport({ width: 1280, height: 720 }); p.on('pageerror', (e) => errores.push(e.message)); p.on('response', (r) => { if (r.status() >= 400) errores.push(r.status() + ' ' + r.url()) })
   await p.evaluateOnNewDocument(() => { const f = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { const q = f.call(this), n = location.pathname + this.src.split('/').pop().split('.')[0]; q.then(() => localStorage.setItem('dicho', (localStorage.getItem('dicho') || '') + n + ' '), () => {}); return q } })
   const ve = async (f, ...a) => { const r = await c.send('Runtime.evaluate', { expression: `(${f})(${a.map((x) => JSON.stringify(x)).join(',')})`, returnByValue: true, awaitPromise: true, userGesture: false }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description); return r.result.value }
   const hasta = async (f) => { for (let i = 0; i < 300; i++) { if (await ve(f).catch(() => 0)) return; await espera(120) } throw Error('no llegó: ' + f) }
