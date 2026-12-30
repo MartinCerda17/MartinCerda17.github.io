@@ -18,7 +18,7 @@ La portada: tres mundos vivos dentro de esferas de cristal. Lee primero el [est�
 - `src/vivo` y `src/comun` son copias de Botánica, y `src/animal.js`, `src/manada.js` y `src/sonido.js`, de Mesozoico. No se editan aquí.
 - Si cambia cómo se ve una esfera: `node taller/fotos.mjs` y compilar otra vez.
 - `npm run voces` dice qué falta por grabar y no gasta. `node taller/voces.mjs graba --tope N sala/historia` sí gasta: pide permiso con el número de letras. Las tomas de `taller/tomas` costaron créditos y no están en git; no se borran.
-- La voz es Kate. Las historias que aún tienen la voz de Arturo pasan por `taller/eses.mjs`, que les aclara la «s»; ese archivo sobra cuando todas estén con Kate.
+- La voz es Kate en las cuatro salas. Faltan por grabar 12 plantas de Botánica y las 41 de Mesozoico; esas fichas no muestran el botón de escuchar. Nunca cortes un `graba` a la mitad: lo pedido se cobra aunque no llegue. Si pasa, `node taller/voces.mjs rescata` lo baja gratis del historial.
 - La bienvenida suena sola una vez por visita. `S.saluda(historia, sala)` la pide y `sessionStorage` la recuerda.
 - Topes: 340 kB para leer, 1.5 MB con todo, 4 MB el sitio y 7 ms por cuadro.
 - En la consola, `museo` da acceso a las esferas y al sonido.

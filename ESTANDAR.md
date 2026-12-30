@@ -59,7 +59,7 @@ Así se construyen las salas del Museo de Mundos: las que ya existen y las que v
 - Nada habla solo, salvo la bienvenida de cada sala. Suena una vez por visita: no se repite al ir y volver, ni con el sonido apagado, ni si alguien ya detuvo otra. `pruebas/visita.mjs`, en la portada, lo comprueba.
 - Lo que suena solo no tapa nada: el subtítulo enseña una frase a la vez, en una franja libre, y nunca encima de un botón.
 - La voz del museo es Kate. Antes de usar otra, `node taller/voces.mjs muestra <id>` mide gratis su «s»: clara, pasa de 6 kHz; cerca de 4 suena a «sh». Graba primero una sola historia y pide que alguien la escuche.
-- Las historias se graban con `taller/voces.mjs`, que siempre pide un tope de créditos. Un texto que cambia se tiene que volver a pagar: revísalo bien antes de grabarlo.
+- Las historias se graban con `taller/voces.mjs`, que siempre pide un tope de créditos. Un texto que cambia se tiene que volver a pagar: revísalo bien antes de grabarlo. El precio por letra depende del plan: graba una y mira cuánto baja el saldo antes de calcular el resto.
 - Las tomas originales de `taller/tomas` costaron créditos y no están en git. No se borran.
 
 ## 7. El código

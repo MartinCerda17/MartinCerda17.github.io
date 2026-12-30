@@ -30,7 +30,7 @@ Con Node.js 22 y Chrome instalados: `npm ci`, `npm run build` y `npm test`. Si C
 - `src/textos.js` tiene todo lo que se lee. `src/pagina.js` arma la página con eso.
 - `src/vitrina.js` dibuja las tres esferas. `src/esfera.js` es el cristal, y `src/tierra.js`, `src/jurasico.js` y `src/vergel.js` son los mundos de adentro.
 - `src/vivo` y `src/comun` son copias exactas de [Botánica](https://github.com/MartinCerda17/botanica). `src/animal.js`, `src/manada.js` y `src/sonido.js` son copias de Mesozoico. Se cambian allá y se reparten con `npm run motor` desde Botánica.
-- `taller/voces.mjs` graba las historias de todas las salas con ElevenLabs. Grabar cuesta créditos, y por eso siempre pide un tope. Las tomas originales quedan en `taller/tomas`, que no se publica. `taller/eses.mjs` corrige la «s» de las primeras grabaciones.
+- `taller/voces.mjs` graba las historias de todas las salas con ElevenLabs. Grabar cuesta créditos, y por eso siempre pide un tope. Las tomas originales quedan en `taller/tomas`, que no se publica. `taller/eses.mjs` mide qué tan clara es la «s» de una voz antes de pagarla.
 - Las reglas con las que se construyen las salas están en [ESTANDAR.md](ESTANDAR.md).
 
 La primera vista pesa menos de 300 kB. Los mundos llegan después, y toda la portada cabe en 2 MB.
