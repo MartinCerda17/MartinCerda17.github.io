@@ -1,0 +1,20 @@
+// Arma la portada: una página ligera (index.html) y, aparte, los mundos en 3D (vitrina.js) y las fotos de la Tierra (tierra.js).
+import { build } from 'esbuild'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { cuerpo } from './src/pagina.js'
+const lee = (p) => fs.readFileSync(p, 'utf8'), huella = (b) => crypto.createHash('sha1').update(b).digest('hex').slice(0, 8), kB = (b) => Math.round(gzipSync(b).length / 1000)
+const arma = async (entrada, define = {}) => (await build({ entryPoints: [entrada], bundle: true, minify: true, write: false, target: 'es2022', legalComments: 'none', define })).outputFiles[0].text
+fs.mkdirSync('docs/esferas', { recursive: true })
+// Las texturas van dentro de un script: así WebGL también las acepta al abrir la página con doble clic.
+const b64 = (n) => 'data:image/webp;base64,' + fs.readFileSync(`fuentes/${n}.webp`).toString('base64')
+const tierra = `globalThis.TIERRA={tierra:'${b64('tierra')}',relieve:'${b64('relieve')}'}`
+const vitrina = await arma('src/vitrina.js')
+fs.writeFileSync('docs/tierra.js', tierra); fs.writeFileSync('docs/vitrina.js', vitrina)
+const js = await arma('src/main.js', { __VITRINA__: JSON.stringify('vitrina.js?v=' + huella(vitrina)), __TIERRA__: JSON.stringify('tierra.js?v=' + huella(tierra)) })
+const css = (await build({ stdin: { contents: lee('src/estilo.css') + lee('src/comun/sonido.css'), loader: 'css' }, minify: true, write: false, target: 'es2022' })).outputFiles[0].text
+const foto = (id) => { const f = `esferas/${id}.webp`, p = 'docs/' + f; return f + (fs.existsSync(p) ? '?v=' + huella(fs.readFileSync(p)) : '') }
+const html = lee('src/index.html').replace('/*CSS*/', () => css).replace('<!--CUERPO-->', () => cuerpo(foto).replace(/\n\s+/g, '\n')).replace('/*APP*/', () => js.replaceAll('</script', '<\\/script'))
+fs.writeFileSync('docs/index.html', html)
+console.log(`Portada: página ${kB(html)} kB, mundos ${kB(vitrina)} kB, Tierra ${Math.round(tierra.length / 1000)} kB`)

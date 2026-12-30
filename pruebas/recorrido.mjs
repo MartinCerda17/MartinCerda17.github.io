@@ -1,0 +1,37 @@
+// Lo que hace una persona: girar, acercarse, tocar, preguntar, regresar y entrar a una sala. Con ratón y teclado.
+import { abre, assert, espera, fin } from './base.mjs'
+import { SALAS } from '../src/textos.js'
+const a = await abre(), { p, di, lugar, foco, toca } = a, giro = (id) => di((id) => museo.V.Q[id].mano, id), texto = (q) => di((q) => { const e = document.querySelector(q); return e && !e.hidden ? e.innerText : null }, q)
+try {
+  // Arrastrar gira la esfera y no la abre.
+  let c = await lugar('botanica'), g = await giro('botanica'); await p.mouse.move(c.x, c.y); await p.mouse.down(); for (let i = 1; i <= 8; i++) { await p.mouse.move(c.x - i * 12, c.y); await espera(12) } await p.mouse.up()
+  assert((await giro('botanica')) - g > 0.4, 'no giró'); assert.equal(await foco(), '', 'arrastrar abrió la esfera')
+  // Un clic la acerca, el botón de atrás del navegador la aleja.
+  await p.mouse.click(c.x, c.y); await espera(1200); assert.equal(await foco(), 'botanica'); assert.equal(await di(() => location.hash), '#botanica'); await p.goBack(); await espera(1100); assert.equal(await foco(), '')
+  await p.goForward(); await espera(1100); assert.equal(await foco(), 'botanica'); await p.keyboard.press('Escape'); await espera(1100); assert.equal(await foco(), ''); assert.equal(await di(() => document.activeElement.dataset.do), 'ver:botanica', 'el teclado perdió su lugar')
+  // Tocar algo de adentro dice qué es y ofrece conocerlo.
+  await di(() => museo.acerca('botanica')); await espera(1200); const q = await di(() => museo.V.punto('botanica', 'jacaranda')); await di(() => document.querySelectorAll('.punto').forEach((e) => (e.style.pointerEvents = 'none'))); await p.mouse.click(q.x - 24, q.y + 6); await espera(200)
+  assert.match((await texto('.letrero')) || '', /Jacaranda/); assert.match(await di(() => document.querySelector('.letrero a').href), /otanica.*#jacaranda$/)
+  await di(() => museo.acerca('meridiano')); await espera(1300); c = await lugar('meridiano'); await p.mouse.click(c.x - c.r * 0.2, c.y + c.r * 0.1); await espera(200); assert.match((await texto('.letrero')) || '', /°.*Según el sol, ahí (es|son) la/)
+  await di(() => museo.acerca('mesozoico')); await espera(1300)
+  // Las nueve preguntas: cada una abre su respuesta, cuenta y lleva a un lugar que existe.
+  let n = 0
+  for (const s of SALAS) {
+    await di((id) => museo.acerca(id), s.id); await espera(300)
+    for (const x of s.curiosas) {
+      await di((id) => document.querySelector(`.pregunta[data-cosa=${id}]`).click(), x.id); await espera(500); n++
+      const r = await di((id) => { const b = document.querySelector(`.pregunta[data-cosa=${id}]`), d = document.getElementById('r-' + id); return [b.getAttribute('aria-expanded'), d.offsetHeight > 60, d.inert, document.querySelectorAll('.pregunta[aria-expanded=true]').length, document.getElementById('cuenta').innerText] }, x.id)
+      assert.deepEqual(r.slice(0, 4), ['true', true, false, 1], x.id); assert.match(r[4], n < 9 ? new RegExp(`Llevas ${n} de 9`) : /Encontraste las nueve/)
+    }
+  }
+  await p.reload(); await p.waitForFunction(() => /completa/.test(document.body.className)); assert.match(await texto('#cuenta'), /Encontraste las nueve/, 'olvidó lo encontrado')
+  // De noche y de día.
+  await toca('#luz', 2600); assert(await di(() => museo.V.G.noche > 0.9)); await toca('#luz')
+  // Teclado: girar con flechas, entrar con Enter y llegar al título.
+  await di(() => museo.acerca('')); await espera(900); await di(() => document.querySelector('.mundo[data-sala=mesozoico] .esfera').focus()); g = await giro('mesozoico'); await p.keyboard.press('ArrowRight'); await espera(400); assert(Math.abs((await giro('mesozoico')) - g) > 0.1, 'las flechas no giran')
+  await p.keyboard.press('Enter'); await espera(500); assert.equal(await foco(), 'mesozoico'); assert.equal(await di(() => document.activeElement.id), 'f-mesozoico')
+  // Entrar lleva a la sala.
+  await espera(700); await toca('.ficha.abierta a[data-entra]'); await p.waitForFunction(() => /esozoico\/(docs\/index\.html)?$/.test(location.pathname), { timeout: 8000 })
+  assert.deepEqual(a.errores, [])
+} finally { await a.cierra() }
+fin('Girar, acercarse, tocar, nueve curiosidades, noche, teclado, atrás y entrada OK')

@@ -2,16 +2,40 @@
 
 **[Abrir el museo](https://martincerda17.github.io/)** · [Actividades de clase](https://martincerda17.github.io/#clase)
 
-Dos salas interactivas en español para explorar en casa o en la escuela.
+Tres salas interactivas en español para explorar en casa o en la escuela. En la portada, cada una vive dentro de una esfera de cristal: gírala, tócala y entra.
 
-- [Mesozoico](https://martincerda17.github.io/mesozoico/) presenta 15 dinosaurios animados. Puedes cambiar el clima, observar su anatomía y comparar sus longitudes. Aliméntalos, hazlos rugir o suelta rocas. [Código de la sala](https://github.com/MartinCerda17/mesozoico)
-- [Meridiano](https://martincerda17.github.io/meridiano/) es un globo interactivo con fichas de países, recursos y rutas comerciales. [Código del atlas](https://github.com/MartinCerda17/meridiano)
-- [Mapa de dinosaurios](https://martincerda17.github.io/meridiano/#dinos) une las dos salas. Muestra dónde aparecieron los fósiles y mueve los continentes hasta la época de cada especie.
+- [Meridiano](https://martincerda17.github.io/meridiano/) es un globo con fichas de países, recursos, rutas comerciales y los imperios que cambiaron el mapa. [Código](https://github.com/MartinCerda17/meridiano)
+- [Mesozoico](https://martincerda17.github.io/mesozoico/) son tres valles con 15 dinosaurios y las plantas de su tiempo. Puedes caminar entre ellos, alimentarlos y hacerlos rugir. [Código](https://github.com/MartinCerda17/mesozoico)
+- [Botánica](https://martincerda17.github.io/botanica/) es un jardín con 58 plantas que cambia con los meses. Se estudian por dentro: tronco, hoja, flor y fruto. [Código](https://github.com/MartinCerda17/botanica)
+- El [mapa de dinosaurios](https://martincerda17.github.io/meridiano/#dinos) une dos salas. Muestra dónde aparecieron los fósiles y mueve los continentes hasta la época de cada especie.
 
-## Estructura
+## La portada
 
-GitHub Pages sirve `docs` en la rama principal. La portada se edita en `index.html`, `museo.css` y `museo.js` sin compilación. Las salas son sitios independientes. Para la vista local sin servidor, coloca la sala de dinosaurios en la carpeta hermana `Mesozoico`. El atlas se abre en línea para cargar las series históricas de comercio.
+Las esferas se dibujan en vivo. En la de Meridiano hay nubes, luces de ciudades y rutas de barcos; en la de Mesozoico camina un Brachiosaurus; en la de Botánica crece un jardín. Al tocar algo de adentro aparece una pregunta y un enlace al lugar de la sala donde se responde. También se puede usar con el teclado, y si el equipo no tiene 3D se ven fotos de las esferas y todo lo demás funciona igual.
+
+La música es tranquila y empieza con el primer toque. Cada sala da la bienvenida en voz alta una sola vez por visita. El botón de la bocina apaga todo y las otras salas lo recuerdan.
+
+## Desarrollo
+
+Con Node.js 22 y Chrome instalados: `npm ci`, `npm run build` y `npm test`. Si Chrome está en otra ruta, define `CHROME_PATH`. GitHub Pages sirve `docs` en la rama principal. Para probar los enlaces en tu computadora, las cuatro carpetas deben estar juntas: `MuseoDeMundos`, `Meridiano`, `Mesozoico` y `Botanica`.
+
+| Orden | Para qué |
+| --- | --- |
+| `npm run build` | Compila `src` en `docs` |
+| `npm test` | Recorrido con ratón, dedo y teclado, una visita por las cuatro salas, tamaños de pantalla, sonido, peso, enlaces y fluidez. Tarda alrededor de un minuto |
+| `node taller/fotos.mjs` | Retrata las esferas y la imagen que se comparte en redes. Después hay que compilar |
+| `npm run voces` | Dice qué historias tienen voz, cuáles faltan y cuántos créditos quedan. No gasta |
+
+- `src/textos.js` tiene todo lo que se lee. `src/pagina.js` arma la página con eso.
+- `src/vitrina.js` dibuja las tres esferas. `src/esfera.js` es el cristal, y `src/tierra.js`, `src/jurasico.js` y `src/vergel.js` son los mundos de adentro.
+- `src/vivo` y `src/comun` son copias exactas de [Botánica](https://github.com/MartinCerda17/botanica). `src/animal.js`, `src/manada.js` y `src/sonido.js` son copias de Mesozoico. Se cambian allá y se reparten con `npm run motor` desde Botánica.
+- `taller/voces.mjs` graba las historias de todas las salas con ElevenLabs. Grabar cuesta créditos, y por eso siempre pide un tope. Las tomas originales quedan en `taller/tomas`, que no se publica. `taller/eses.mjs` corrige la «s» de las primeras grabaciones.
+- Las reglas con las que se construyen las salas están en [ESTANDAR.md](ESTANDAR.md).
+
+La primera vista pesa menos de 300 kB. Los mundos llegan después, y toda la portada cabe en 2 MB.
 
 ## Créditos
 
-Las imágenes son capturas de los modelos 3D de las salas. La Tierra del mapa de dinosaurios corresponde a hace 150 millones de años y usa el modelo de placas MERDITH2021. Los animales que caminan sobre ella vienen de `docs/dinos` y no están a escala. La vista del planeta utiliza NASA Blue Marble y un mapa de relieve del [ejemplo de three-globe](https://github.com/vasturiano/three-globe/tree/master/example/img) de Vasco Asturiano. Consulta las [fuentes del atlas](https://github.com/MartinCerda17/meridiano/blob/main/FUENTES.md). La portada utiliza Fraunces y DM Sans. Los avisos de licencia correspondientes se incluyen en [LICENCIAS.txt](docs/LICENCIAS.txt).
+La Tierra usa la imagen NASA Blue Marble y un mapa de relieve del [ejemplo de three-globe](https://github.com/vasturiano/three-globe/tree/master/example/img) de Vasco Asturiano. Las nubes, las luces de las ciudades y las rutas son ilustrativas. Los dinosaurios y las plantas son los mismos de Mesozoico y Botánica, y dentro de las esferas no están a escala con la Tierra. Consulta también las [fuentes del atlas](https://github.com/MartinCerda17/meridiano/blob/main/FUENTES.md).
+
+La portada usa three.js, Fraunces y DM Sans. Los avisos de licencia están en [LICENCIAS.txt](docs/LICENCIAS.txt).
