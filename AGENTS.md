@@ -1,6 +1,6 @@
 # Museo de Mundos: guía para agentes
 
-La portada: tres mundos vivos dentro de esferas de cristal. Lee primero el [estándar de desarrollo](ESTANDAR.md). Ese archivo es el original; las otras salas enlazan a él.
+La portada: cuatro mundos vivos dentro de esferas de cristal. Lee primero el [estándar de desarrollo](ESTANDAR.md). Ese archivo es el original; las otras salas enlazan a él.
 
 ## Reglas que no cambian
 

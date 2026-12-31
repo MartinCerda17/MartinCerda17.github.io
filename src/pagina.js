@@ -21,15 +21,15 @@ export const cuerpo = (fotos) => `<svg hidden><defs>${Object.entries(TRAZOS).map
   </nav>
 </header>
 <main>
-<section class="galeria" id="inicio" data-foco="" aria-label="Las tres salas del museo">
+<section class="galeria" id="inicio" data-foco="" aria-label="Las cuatro salas del museo">
   <canvas id="lienzo" aria-hidden="true"></canvas>
   <div class="saludo"><h1>Asómate. <em>Están vivos.</em></h1><div class="linea"><p>Gíralos, tócalos y entra donde te gane la curiosidad.</p><span data-voz="bienvenida"></span></div></div>
-  <button type="button" class="volver" data-do="volver" hidden>${uso('atras')}<span>Los tres mundos</span></button>
+  <button type="button" class="volver" data-do="volver" hidden>${uso('atras')}<span>Todos los mundos</span></button>
 ${SALAS.map((s, i) => `  <article class="mundo" data-sala="${s.id}" data-lugar="${i + 1}" style="--tinte:${s.tinte}">
-    <button type="button" class="esfera" data-do="ver:${s.id}" aria-label="Acercar ${s.nombre}. ${s.lema}"><img src="${fotos(s.id)}" alt="" width="900" height="1044" decoding="async" fetchpriority="high" draggable="false"></button>
+    <button type="button" class="esfera" data-do="ver:${s.id}" aria-label="Acercar ${s.nombre}. ${s.lema}"><img src="${fotos(s.id)}" alt="" width="800" height="928" decoding="async" fetchpriority="high" draggable="false"></button>
     <div class="rotulo"><h2>${s.nombre}</h2><p>${s.lema}</p><a class="entra" data-sala="${s.id}" data-entra href="${s.id}/" aria-label="Entrar a ${s.nombre}">Entrar${uso('flecha')}</a></div>
   </article>`).join('\n')}
-  <div class="puntos" aria-hidden="true">${SALAS.map((s) => s.curiosas.map((c) => `<button type="button" class="punto" tabindex="-1" data-de="${s.id}" data-cosa="${c.id}" style="--tinte:${s.tinte}"><i></i></button>`).join('')).join('')}</div>
+  <div class="puntos" aria-hidden="true">${SALAS.map((s) => s.curiosas.map((c) => `<button type="button" class="punto" tabindex="-1" data-de="${s.id}" data-cosa="${c.id}"${c.marca ? ' data-marca="1"' : ''} style="--tinte:${s.tinte}"><i></i>${c.marca ? `<b>${c.marca}</b>` : ''}</button>`).join('')).join('')}</div>
 ${SALAS.map((s) => `  <section class="ficha" data-ficha="${s.id}" style="--tinte:${s.tinte}" aria-labelledby="f-${s.id}" inert>
     <h2 id="f-${s.id}" tabindex="-1">${s.nombre}</h2>
     <p class="cuerpo">${s.texto}</p>
@@ -39,15 +39,15 @@ ${SALAS.map((s) => `  <section class="ficha" data-ficha="${s.id}" style="--tinte
   </section>`).join('\n')}
   <div class="letrero" hidden><b></b><a href="#"></a></div>
   <p class="subtitulo" data-cuento="bienvenida" hidden>${FRASES.map((f, i) => `<span${i ? ' hidden' : ''}>${f}</span>`).join(' ')}</p>
-  <div class="borde"><p class="cuenta"><span class="perlas" aria-hidden="true">${SALAS.map((s) => s.curiosas.map((c) => `<i data-perla="${c.id}" style="--tinte:${s.tinte}"></i>`).join('')).join('')}</span><span id="cuenta">Hay nueve curiosidades escondidas</span></p><a class="baja" href="#clase">Para la clase${uso('abajo')}</a></div>
+  <div class="borde"><p class="cuenta"><span class="perlas" aria-hidden="true">${SALAS.map((s) => s.curiosas.map((c) => `<i data-perla="${c.id}" style="--tinte:${s.tinte}"></i>`).join('')).join('')}</span><span id="cuenta">Hay doce curiosidades escondidas</span></p><a class="baja" href="#clase">Para la clase${uso('abajo')}</a></div>
 </section>
 <section class="clase" id="clase">
   <div class="cabeza"><h2>Para la clase</h2><p>Elijan una pregunta, traten de responderla y después busquen las pistas. Cada actividad se abre dentro de su sala.</p></div>
-  <div class="grupos">${CLASE.map((g) => { const s = SALAS.find((x) => x.id === g.sala); return `<div class="grupo" style="--tinte:${s.tinte}"><h3><img src="${fotos(s.id)}" alt="" width="900" height="1044" loading="lazy" decoding="async"><span>${s.nombre}</span></h3><ul>${g.lista.map(([t, d, h]) => `<li><a data-sala="${s.id}" href="${s.id}/${h}"><b>${t}</b><small>${d}</small>${uso('flecha')}</a></li>`).join('')}</ul></div>` }).join('')}</div>
+  <div class="grupos">${CLASE.map((g) => { const s = SALAS.find((x) => x.id === g.sala); return `<div class="grupo" style="--tinte:${s.tinte}"><h3><img src="${fotos(s.id)}" alt="" width="800" height="928" loading="lazy" decoding="async"><span>${s.nombre}</span></h3><ul>${g.lista.map(([t, d, h]) => `<li><a data-sala="${s.id}" href="${s.id}/${h}"><b>${t}</b><small>${d}</small>${uso('flecha')}</a></li>`).join('')}</ul></div>` }).join('')}</div>
 </section>
 <section class="museo" id="museo">
   <h2>Un museo para preguntar</h2>
-  <div><p>Este es el museo que nos habría gustado visitar de niños. Puedes detener el paso de un dinosaurio, abrir una flor por la mitad o seguir la ruta de un aguacate por el planeta.</p>
+  <div><p>Este es el museo que nos habría gustado visitar de niños. Puedes detener el paso de un dinosaurio, abrir una flor por la mitad, seguir la ruta de un aguacate o alejarte hasta ver la galaxia.</p>
   <p>Es gratis y no pide cuenta. Funciona en la computadora y en el celular, y las fuentes se consultan dentro de cada sala.</p></div>
 </section>
 </main>

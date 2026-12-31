@@ -76,10 +76,11 @@ Así se construyen las salas del Museo de Mundos: las que ya existen y las que v
 
 | Sala | Primera visita | Sitio completo | Cada cuadro |
 | --- | --- | --- | --- |
-| Portada | 340 kB para leer, 1.5 MB con los tres mundos | 4 MB | 7 ms, 13 en pantalla retina |
+| Portada | 340 kB para leer, 1.5 MB con los cuatro mundos | 4 MB | 7 ms, 13 en pantalla retina |
 | Meridiano | 2.6 MB | 600 MB | Nada en reposo |
 | Mesozoico | 3.5 MB con un valle y sus animales | 120 MB | 9 ms desde arriba, 14 ms a pie |
 | Botánica | 2.5 MB | 90 MB | 7 ms desde arriba, 9 ms a pie |
+| Espacio | 1.6 MB | 100 MB | 9 ms en computadora, 14 ms en celular |
 
 Estos son los topes que vigilan las pruebas; lo normal es quedar bastante abajo. Los milisegundos se miden en la computadora de desarrollo (una Mac con M4 Pro). Son bajos a propósito, para que un equipo sencillo tenga con qué llegar a 16.
 

@@ -11,5 +11,17 @@ assert(pinta < 340, 'la primera vista pasa de 340 kB'); assert(pinta + mundos + 
 for (const f of [...html.matchAll(/(?:src|href)="((?!http|data:|#)[^"]+)"/g)].map((m) => m[1].split(/[?#]/)[0]).filter((f) => f && !SALAS.some((s) => f === s.id + '/'))) assert(fs.existsSync('docs/' + f), 'falta ' + f)
 // Los enlaces a las salas apuntan a algo que existe en cada una.
 const ligas = [...SALAS.flatMap((s) => s.curiosas.map((c) => [s.id, c.ir])), ...CLASE.flatMap((g) => g.lista.map((x) => [g.sala, x[2]]))]
-assert(ligas.length === 18 && ligas.every(([, h]) => /^#[\w-]+(\/[\w-]+)*$/.test(h)))
+assert(ligas.length === SALAS.length * 6 && ligas.every(([, h]) => /^#[\w-]+(\/[\w-]+)*$/.test(h)))
 for (const s of SALAS) for (const c of s.curiosas) assert(c.respuesta.length < 200 && c.pregunta.length < 60, 'muy largo: ' + c.id)
+// Toda sala tiene su foto, sus tres preguntas y sus actividades.
+for (const s of SALAS) { assert(s.curiosas.length === 3 && CLASE.some((g) => g.sala === s.id), s.id + ' está incompleta'); assert(html.includes(`esferas/${s.id}.webp?v=`), 'sin foto de ' + s.id) }
+// Lo que la portada dice del espacio sigue escrito en los datos de esa sala, junto a su fuente.
+const D = '../Espacio/', datos = (f) => JSON.parse(fs.readFileSync(`${D}datos/${f}.json`, 'utf8'))
+if (fs.existsSync(D + 'datos')) {
+  const E = SALAS.find((s) => s.id === 'espacio'), dice = (id) => E.curiosas.find((c) => c.id === id).respuesta.replaceAll('\u00a0', ' '), con = (x) => /^https:/.test(x?.fuente?.[1]), suc = datos('sucesos'), hall = suc.find((s) => s.id === 'halley-2061'), an = datos('mundos').saturno.datos.find((d) => /anillos/.test(d.t)), temas = fs.readFileSync(D + 'src/temas.js', 'utf8')
+  assert(E.texto.includes(` ${suc.length} momentos`), `Espacio ya tiene ${suc.length} sucesos y la portada dice otra cosa`)
+  const cifras = (t) => (t.match(/[\d,]+ (metros|km)/g) || []).join(' y ')
+  assert(con(an) && /metros y .*km$/.test(cifras(an.t)) && cifras(dice('anillos')) === cifras(an.t), 'los anillos de Saturno ya no coinciden')
+  assert(con(hall) && /^2061-07/.test(hall.fecha) && /cada 76 años/.test(hall.texto) && /julio de 2061.*cada 76 años/.test(dice('cometa')), 'el Halley ya no coincide')
+  assert(/brazo pequeño, a medio camino entre el centro y la orilla/.test(temas) && /brazo pequeño, a medio camino entre el centro y la orilla/.test(dice('galaxia')), 'el lugar del Sol ya no coincide')
+}

@@ -23,13 +23,13 @@ await Promise.all(grupos.map(async (g) => {
   // Al girar el equipo o cambiar la ventana no se pierde ninguna planta dentro de las esferas.
   const plantas = () => di(() => Object.values(museo.V.Q).map((q) => q.m?.B?.visibles ?? 0).join()), todas = await plantas()
   try {
-    for (const [n, f] of [['tres', () => museo.acerca('')], ...[0, 1, 2, 3].map((i) => ['frase' + i, new Function(`const e = document.querySelector('.subtitulo'); e.hidden = false; [...e.children].forEach((x, k) => (x.hidden = k !== ${i}))`)]), ['cerca', () => { document.querySelector('.subtitulo').hidden = true; museo.acerca('mesozoico') }], ['pregunta', () => museo.abre('placas')], ['clase', () => { museo.acerca(''); document.getElementById('clase').scrollIntoView() }]]) {
+    for (const [n, f] of [['todas', () => museo.acerca('')], ...[0, 1, 2, 3].map((i) => ['frase' + i, new Function(`const e = document.querySelector('.subtitulo'); e.hidden = false; [...e.children].forEach((x, k) => (x.hidden = k !== ${i}))`)]), ['cerca', () => { document.querySelector('.subtitulo').hidden = true; museo.acerca('mesozoico') }], ['pregunta', () => museo.abre('placas')], ['espacio', () => museo.acerca('espacio')], ['aqui', () => museo.abre('galaxia')], ['clase', () => { museo.acerca(''); document.getElementById('clase').scrollIntoView() }]]) {
       await di(f)
       for (const [w, h] of g) {
         await p.setViewport({ width: w, height: h, deviceScaleFactor: 1, isMobile: movil, hasTouch: movil }); await espera(420); if (n !== 'clase') await di(() => scrollTo(0, 0))
-        const r = await di(mide); if (n === 'tres' && (await plantas()) !== todas) r.mal.push(`plantas: había ${todas} y quedaron ${await plantas()}`)
+        const r = await di(mide); if (n === 'todas' && (await plantas()) !== todas) r.mal.push(`plantas: había ${todas} y quedaron ${await plantas()}`)
         if (process.env.FOTOS) await p.screenshot({ path: `${process.env.FOTOS}/${n}-${w}.png` })
-        if (n === 'clase') { r.mal = []; r.fuera = [] } if (n === 'pregunta') r.fuera = r.fuera.filter((x) => !/entrada/.test(x))
+        if (n === 'clase') { r.mal = []; r.fuera = [] } if (n === 'pregunta' || n === 'aqui') r.fuera = r.fuera.filter((x) => !/entrada/.test(x))
         if (r.mal.length || r.fuera.length || r.chicos.length || r.corto.length || r.ancho > 0) quejas.push(`${n} ${w}×${h} ${JSON.stringify(r)}`)
       }
     }

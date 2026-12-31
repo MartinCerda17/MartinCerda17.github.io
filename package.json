@@ -1,7 +1,7 @@
 {
   "name": "museo-de-mundos",
   "version": "2.0.0",
-  "description": "Portada del Museo de Mundos: tres mundos vivos dentro de esferas de cristal",
+  "description": "Portada del Museo de Mundos: cuatro mundos vivos dentro de esferas de cristal",
   "private": true,
   "type": "module",
   "scripts": {

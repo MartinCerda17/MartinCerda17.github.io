@@ -6,8 +6,8 @@ import { nivelDeEquipo } from './vivo/ritmo.js'
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], Q = new URLSearchParams(location.search)
 const gal = $('#inicio'), lienzo = $('#lienzo'), letrero = $('.letrero'), quieto = matchMedia('(prefers-reduced-motion: reduce)'), tacto = matchMedia('(pointer: coarse)')
 const SALA = Object.fromEntries(SALAS.map((s) => [s.id, s])), COSA = Object.fromEntries(SALAS.flatMap((s) => s.curiosas.map((c) => [c.id, { ...c, sala: s.id }]))), TOTAL = Object.keys(COSA).length
-const local = location.protocol === 'file:', CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica' }
-// Con las cuatro carpetas juntas, el museo completo se recorre con doble clic y sin conexión.
+const local = location.protocol === 'file:', CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica', espacio: 'Espacio' }
+// Con las cinco carpetas juntas, el museo completo se recorre con doble clic y sin conexión.
 const ruta = (id, h = '') => (local ? `../../${CARPETA[id]}/docs/index.html` : `${id}/`) + h
 for (const a of $$('a[data-sala]')) a.href = ruta(a.dataset.sala, a.hash)
 const guarda = { lee(k) { try { return localStorage.getItem(k) } catch { return null } }, pon(k, v) { try { localStorage.setItem(k, v) } catch { /* sin memoria */ } } }
@@ -31,7 +31,7 @@ for (const e of $$('[data-voz]')) e.outerHTML = S.boton(e.dataset.voz)
 // La bienvenida se lee mientras se escucha; con una esfera de cerca, el letrero taparía su ficha.
 function subtitula(id, si) { if (id === 'bienvenida') $('.subtitulo').hidden = !si || !!foco }
 
-// ---------- las tres esferas y una de cerca ----------
+// ---------- todas las esferas o una de cerca ----------
 const LUGAR = (k, i) => (i < 0 ? k + 1 : k === i ? 'centro' : (k < i ? 'antes' : 'despues') + (Math.abs(k - i) > 1 ? '2' : ''))
 let porTecla = false
 function acerca(id, { historia = true, teclado = false } = {}) {
@@ -40,20 +40,20 @@ function acerca(id, { historia = true, teclado = false } = {}) {
   SALAS.forEach((s, k) => { $(`.mundo[data-sala="${s.id}"]`).dataset.lugar = LUGAR(k, i); const f = $(`[data-ficha="${s.id}"]`), si = s.id === id; f.classList.toggle('abierta', si); f.inert = !si; if (si) f.scrollTop = 0 })
   $('.volver').hidden = !id; S.calla(); subtitula(S.habla, true); V?.foco(id || null)
   for (const p of $$('.punto')) p.classList.toggle('ve', false)
-  // El botón de regresar del navegador siempre lleva de una esfera a las tres.
-  if (historia) antes ? history.replaceState(history.state, '', '#' + (id || 'inicio')) : history.pushState({ tres: 1 }, '', '#' + id)
+  // El botón de regresar del navegador siempre lleva de una esfera a todas.
+  if (historia) antes ? history.replaceState(history.state, '', '#' + (id || 'inicio')) : history.pushState({ todas: 1 }, '', '#' + id)
   if (id && teclado) $(`#f-${id}`).focus({ preventScroll: true })
   else if (!id && teclado) $(`.mundo[data-sala="${antes}"] .esfera`).focus({ preventScroll: true })
 }
 const segunUrl = () => { acerca(SALA[location.hash.slice(1)] ? location.hash.slice(1) : '', { historia: false, teclado: porTecla }); porTecla = false }
-function aleja(teclado) { if (!foco) return; S.toca(0); if (history.state?.tres) { porTecla = teclado; history.back() } else acerca('', { teclado }) }
+function aleja(teclado) { if (!foco) return; S.toca(0); if (history.state?.todas) { porTecla = teclado; history.back() } else acerca('', { teclado }) }
 addEventListener('popstate', segunUrl); addEventListener('hashchange', segunUrl)
 
 // ---------- curiosidades ----------
 const vistas = new Set((guarda.lee('museo:curiosas') || '').split(',').filter((x) => COSA[x]))
 function pintaCuenta() {
   for (const e of $$('[data-cosa], [data-perla]')) e.classList.toggle('vista', vistas.has(e.dataset.cosa || e.dataset.perla))
-  const n = vistas.size; $('#cuenta').textContent = !n ? 'Hay nueve curiosidades escondidas' : n < TOTAL ? `Llevas ${n} de ${TOTAL} curiosidades` : 'Encontraste las nueve'
+  const n = vistas.size; $('#cuenta').textContent = !n ? 'Hay doce curiosidades escondidas' : n < TOTAL ? `Llevas ${n} de ${TOTAL} curiosidades` : 'Encontraste las doce'
 }
 pintaCuenta()
 function cierra() { const b = $(`.pregunta[data-cosa="${abierta}"]`); if (b) { b.setAttribute('aria-expanded', 'false'); $('#r-' + abierta).inert = true } if (S.habla === abierta) S.calla(); V?.suelta(COSA[abierta]?.sala); abierta = ''; gal.classList.remove('asoma') }
@@ -66,7 +66,7 @@ function abre(id) {
   gal.classList.add('asoma'); V?.mira(c.sala, c.donde); if (c.sala === 'mesozoico' && c.donde !== 'ginkgo') ruge(c.donde)
   if (vistas.has(id)) return S.toca(1)
   vistas.add(id); guarda.pon('museo:curiosas', [...vistas].join(',')); pintaCuenta(); S.toca(3)
-  if (vistas.size === TOTAL) { for (const s of SALAS) V?.agita(s.id, 1.2); S.toca(6); avisa('Encontraste las nueve. Adentro de cada sala hay cientos más.', 7) }
+  if (vistas.size === TOTAL) { for (const s of SALAS) V?.agita(s.id, 1.2); S.toca(6); avisa('Encontraste las doce. Adentro de cada sala hay cientos más.', 7) }
 }
 const LARGO = { brachiosaurus: 22, stegosaurus: 9 }
 const ruge = (id) => S.call({ id, length: LARGO[id] })
@@ -82,11 +82,14 @@ function tocaMundo(e) {
 }
 
 // ---------- entrar a una sala ----------
+// Al regresar, la sala se desvanece sobre la portada. Solo se pide al llegar: al irse ya se vuela hacia el cristal, y no todas las salas lo aceptan.
+const VUELTA = $('#vuelta')
+addEventListener('pagehide', () => (VUELTA.disabled = false))
 function entra(a) {
   const s = SALA[a.dataset.sala]; if (document.body.classList.contains('entrando')) return
   acerca(s.id, { historia: false }); S.corta(); letrero.hidden = true; if (abierta) cierra(); document.body.classList.add('entrando'); S.toca(5); S.sale(0.95); V.entra(s.id, s.fondo); setTimeout(() => (location.href = a.href), 980)
 }
-addEventListener('pageshow', (e) => { if (!e.persisted) return; document.body.classList.remove('entrando'); V?.vuelve(); segunUrl() })
+addEventListener('pageshow', (e) => { setTimeout(() => (VUELTA.disabled = true), 300); if (!e.persisted) return; document.body.classList.remove('entrando'); V?.vuelve(); segunUrl() })
 // Al acercar el ratón o el foco, la sala se va bajando.
 const pedidas = new Set()
 function prepara(e) { const a = e.target.closest?.('a[data-sala]'), id = a?.dataset.sala; if (!id || local || pedidas.has(id) || navigator.connection?.saveData) return; pedidas.add(id); const l = document.createElement('link'); l.rel = 'prefetch'; l.href = ruta(id); document.head.append(l) }
@@ -128,7 +131,7 @@ async function monta() {
       completo() { document.body.classList.add('completa'); S.saluda('bienvenida', 'museo') },
       falla() { document.body.classList.remove('viva'); for (const e of $$('.esfera')) e.classList.remove('lista') },
       // Las luces siguen a lo que señalan; se esconden si queda del otro lado.
-      cambia() { if (!foco) return; for (const p of $$(`.punto[data-de="${foco}"]`)) { const r = V.punto(foco, COSA[p.dataset.cosa].donde), si = !!r && !r.fuera && p.dataset.cosa !== abierta; if (r) p.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`; if (p.classList.contains('ve') !== si) p.classList.toggle('ve', si) } },
+      cambia() { if (!foco) return; for (const p of $$(`.punto[data-de="${foco}"]`)) { const r = V.punto(foco, COSA[p.dataset.cosa].donde), aqui = p.dataset.cosa === abierta, si = !!r && !r.fuera && (!aqui || !!p.dataset.marca); if (p.classList.contains('abierto') !== aqui) p.classList.toggle('abierto', aqui); if (r) p.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`; if (p.classList.contains('ve') !== si) p.classList.toggle('ve', si) } },
     },
   })
   document.body.classList.add('viva'); if ($('#luz').getAttribute('aria-pressed') === 'true') V.lampara(true, true)

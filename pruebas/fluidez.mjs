@@ -6,8 +6,8 @@ for (const [nombre, o, tope] of [['computadora', { w: 1440, h: 810 }, 7], ['pant
   try {
     const m = await di(async () => {
       const V = museo.V, G = V.G, gl = G.R.getContext(), px = new Uint8Array(4), fin = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px) }, mide = () => { for (let i = 0; i < 8; i++) G.cuadro(0.016); fin(); const t = performance.now(); for (let i = 0; i < 24; i++) G.cuadro(0.016); fin(); return (performance.now() - t) / 24 }
-      await new Promise((r) => setTimeout(r, 2000)); const o = { tres: mide() }; for (const id of ['mesozoico', 'botanica']) { museo.acerca(id); await new Promise((r) => setTimeout(r, 1200)); o[id] = mide() }
-      museo.abre('jacaranda'); await new Promise((r) => setTimeout(r, 1300)); o.asomado = mide()
+      await new Promise((r) => setTimeout(r, 2000)); const o = { todas: mide() }; for (const id of ['mesozoico', 'botanica', 'espacio']) { museo.acerca(id); await new Promise((r) => setTimeout(r, 1200)); o[id] = mide() }
+      museo.abre('anillos'); await new Promise((r) => setTimeout(r, 1300)); o.asomado = mide(); museo.acerca('botanica'); museo.abre('jacaranda'); await new Promise((r) => setTimeout(r, 1300)); o['asomado a la jacaranda'] = mide()
       // Fuera de la vista no se dibuja nada.
       museo.acerca(''); document.querySelector('footer').scrollIntoView({ behavior: 'instant' }); await new Promise((r) => setTimeout(r, 700)); const f = gl.drawElements; let n = 0; gl.drawElements = function (...a) { n++; return f.apply(this, a) }; await new Promise((r) => setTimeout(r, 500)); gl.drawElements = f; o.fuera = n; return o
     })

@@ -2,7 +2,7 @@
 // n: quién la cuenta · s: segundos · t: cuándo empieza cada palabra · v: versión del audio · h: huella del texto
 export const VOCES = {
   'aguacate': { n: 'Kate', s: 12.3, v: '4c6eae', h: 'f35e72', t: '000c0g0k0q060o0g080g08210j0o0m060o1e0d0j0k0612061404040i0y' },
-  'bienvenida': { n: 'Kate', s: 14.2, v: 'bb9b48', h: '4e0ce8', t: '000m0a0g0u0e0c0c0q061g080g0e0618080i0m1g08080g0u061g1a160a0e0g080g08' },
+  'bienvenida': { n: 'Kate', s: 16.9, v: '2cc34f', h: '804626', t: '000k0e0m0q0e0c0g0o041g0e0e0c08140c0i0v1f0c0k0s08140806060w0i061o14140e0e0g0c0c08' },
   'ginkgo': { n: 'Kate', s: 11.3, v: '1adc73', h: '7a23ff', t: '000g1g0c0m06100b0h0o061w0o0e0k0g18080c0e081e0k0g060608' },
   'girasol': { n: 'Kate', s: 8.1, v: '58d703', h: 'c5037e', t: '000g0g0g08081g08080k0o0c08180g0w0c0s080g0g' },
   'huevo': { n: 'Kate', s: 10.2, v: '7b2516', h: '5a522a', t: '000o0g0c0g1c081a0m0c141808080g080y060606140k0s08' },
