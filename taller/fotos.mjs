@@ -5,7 +5,7 @@ import fs from 'node:fs'
 import { pathToFileURL } from 'node:url'
 const CHROME = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', LISTA = "document.body.classList.contains('completa')"
 const b = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--ignore-gpu-blocklist', '--allow-file-access-from-files', '--hide-scrollbars'] })
-const abre = async (w, h, dpr) => { const p = await b.newPage(); await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr }); await p.goto(pathToFileURL(process.cwd() + '/docs/index.html').href + '?nivel=2'); await p.waitForFunction(LISTA, { timeout: 60000 }); return p }
+const abre = async (w, h, dpr) => { const p = await b.newPage(); await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('museo:saludos', 'no') } catch { /* sin memoria */ } }); await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr }); await p.goto(pathToFileURL(process.cwd() + '/docs/index.html').href + '?nivel=2'); await p.waitForFunction(LISTA, { timeout: 60000 }); return p }
 fs.mkdirSync('docs/esferas', { recursive: true })
 try {
   const p = await abre(1440, 900, 2)

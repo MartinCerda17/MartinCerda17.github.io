@@ -21,6 +21,12 @@ try {
     for (const x of s.curiosas) {
       await di((id) => document.querySelector(`.pregunta[data-cosa=${id}]`).click(), x.id); await espera(500); n++
       const r = await di((id) => { const b = document.querySelector(`.pregunta[data-cosa=${id}]`), d = document.getElementById('r-' + id); return [b.getAttribute('aria-expanded'), d.offsetHeight > 60, d.inert, document.querySelectorAll('.pregunta[aria-expanded=true]').length, document.getElementById('cuenta').innerText] }, x.id)
+      // Al crecer la esfera, la jacaranda sigue ahí: se cuenta cuánto morado hay en la foto.
+      if (x.id === 'jacaranda') {
+        await espera(1600); const c = await lugar(s.id), y = Math.max(0, c.y - c.r), foto = await p.screenshot({ encoding: 'base64', clip: { x: Math.max(0, c.x - c.r), y, width: c.r * 2, height: Math.min(810, c.y + c.r) - y } })
+        const morado = await di(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const l = document.createElement('canvas'); l.width = i.width; l.height = i.height; const g = l.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, l.width, l.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (d[k + 2] > d[k + 1] * 1.4 && d[k + 2] > 90 && d[k] > d[k + 1] * 0.95) n++; return (n * 4) / d.length }, foto)
+        assert(morado > 0.06, `la jacaranda casi no se ve: ${(morado * 100).toFixed(1)} % de morado`)
+      }
       assert.deepEqual(r.slice(0, 4), ['true', true, false, 1], x.id); assert.match(r[4], n < 9 ? new RegExp(`Llevas ${n} de 9`) : /Encontraste las nueve/)
     }
   }

@@ -84,7 +84,7 @@ function tocaMundo(e) {
 // ---------- entrar a una sala ----------
 function entra(a) {
   const s = SALA[a.dataset.sala]; if (document.body.classList.contains('entrando')) return
-  acerca(s.id, { historia: false }); S.corta(); letrero.hidden = true; if (abierta) cierra(); document.body.classList.add('entrando'); S.toca(5); V.entra(s.id, s.fondo); setTimeout(() => (location.href = a.href), 980)
+  acerca(s.id, { historia: false }); S.corta(); letrero.hidden = true; if (abierta) cierra(); document.body.classList.add('entrando'); S.toca(5); S.sale(0.95); V.entra(s.id, s.fondo); setTimeout(() => (location.href = a.href), 980)
 }
 addEventListener('pageshow', (e) => { if (!e.persisted) return; document.body.classList.remove('entrando'); V?.vuelve(); segunUrl() })
 // Al acercar el ratón o el foco, la sala se va bajando.

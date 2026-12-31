@@ -29,6 +29,8 @@ async function persona() {
     dicho: () => ve(() => { const d = localStorage.getItem('dicho') || ''; localStorage.removeItem('dicho'); return d.trim() }),
     async abre(id, cola = '?nivel=0') { await p.goto(U + (id && id + '/') + cola, { waitUntil: 'domcontentloaded' }); await hasta(lista[id]) },
     async entra(id) { await ve((id) => museo.acerca(id), id); await espera(500); await clic('.ficha.abierta a[data-entra]'); await hasta(`() => location.pathname === '/${id}/'`); await hasta(lista[id]) },
+    // Qué tan fuerte sonaba la música justo antes de irse, comparada con lo que sonaba al tocar el botón.
+    escucha: () => ve(() => { const c = museo.S.reloj, a = c.createAnalyser(), f = new Float32Array(8192), mide = () => { a.getFloatTimeDomainData(f); return Math.hypot(...f.filter((_, i) => i % 4 === 0)) }; a.fftSize = 8192; museo.S.prueba(a); let antes = 0; const i = setInterval(() => (antes = Math.max(antes, mide())), 120); addEventListener('click', () => clearInterval(i), { once: true, capture: true }); addEventListener('pagehide', () => localStorage.setItem('despedida', mide() / antes)) }),
     async atras() { await p.goBack({ waitUntil: 'domcontentloaded' }); await hasta(lista['']) },
   }
 }
@@ -40,7 +42,9 @@ await Promise.all([
     await n.ve(() => museo.acerca('')); await espera(300); assert.equal(await n.ve(() => document.querySelector('.subtitulo').hidden), false, 'sin el texto en pantalla'); assert.equal(await n.dicho(), '/bienvenida')
     await n.entra('mesozoico'); await espera(3600); assert.equal(await n.dicho(), '/mesozoico/saludo', 'Mesozoico no saludó al llegar'); assert.deepEqual(await n.ve(() => [meso.audio.habla, meso.audio.reloj?.state]), [null, 'running'], 'la música no siguió')
     await n.atras(); await n.toca(640, 700); await espera(1300); assert.equal(await n.dicho(), '', 'la portada repitió su bienvenida')
-    await n.entra('mesozoico'); await espera(1600); await n.toca(300, 60); await espera(800); assert.equal(await n.dicho(), '', 'Mesozoico repitió su saludo')
+    // Al entrar, la música baja antes de que la página se vaya, y en la sala sigue sola, sin esperar otro toque.
+    await n.escucha(); await espera(2500); await n.entra('mesozoico'); const queda = await n.ve(() => +localStorage.getItem('despedida')); assert(queda > 0 && queda < 0.08, 'la música se cortó de golpe: quedaba ' + queda); await espera(1600); assert.equal(await n.ve(() => meso.audio.reloj?.state), 'running', 'la música no siguió en la segunda visita')
+    await n.toca(300, 60); await espera(800); assert.equal(await n.dicho(), '', 'Mesozoico repitió su saludo')
   },
   async () => {
     // Enlace directo a una sala: saluda con el primer toque. La siguiente sala, a la que se llega sin haber entrado antes, también.

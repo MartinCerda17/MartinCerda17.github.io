@@ -5,7 +5,7 @@ export const BIENVENIDA = FRASES.join(' ')
 export const SALAS = [
   {
     id: 'meridiano', nombre: 'Meridiano', lema: 'La Tierra de hoy y la de los imperios', tinte: '#4f9dff', fondo: '#06121f', giro: -1.1,
-    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: catorce imperios crecen y se acaban frente a ti.',
+    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: veintiséis imperios y culturas crecen y se acaban frente a ti.',
     curiosas: [
       { id: 'aguacate', donde: [19.4, -102], pregunta: '¿A dónde se van los aguacates de México?', respuesta: 'De cada diez dólares que México ganó con ellos en 2024, casi nueve vinieron de Estados Unidos. Pero también llegaron a Japón, a Kuwait y a otros cincuenta países.', ir: '#comercio/MEX/080440/exp', mas: 'Seguir sus rutas' },
       { id: 'roma', donde: [41.9, 12.5], pregunta: '¿Quién fue el último emperador de Roma?', respuesta: 'En Occidente, Rómulo Augústulo, que era casi un niño. En el año 476, un jefe militar le quitó el trono. Al oriente, el Imperio siguió casi mil años más.', ir: '#historia/romano', mas: 'Ver crecer a Roma' },
@@ -14,7 +14,7 @@ export const SALAS = [
   },
   {
     id: 'mesozoico', nombre: 'Mesozoico', lema: 'Dinosaurios sueltos en su propio bosque', tinte: '#e3a552', fondo: '#0c1410', giro: 1.43,
-    texto: 'Métete entre los árboles del Triásico, el Jurásico y el Cretácico, y encuentra a los quince dinosaurios que viven ahí. Toca a uno y te cuenta su historia.',
+    texto: 'Métete entre los árboles del Triásico, el Jurásico y el Cretácico, y encuentra a los 32 dinosaurios que viven ahí. Toca a uno y te cuenta su historia.',
     curiosas: [
       { id: 'huevo', donde: 'brachiosaurus', pregunta: '¿De qué tamaño era el huevo de un gigante así?', respuesta: 'Cabía entre tus dos manos. Un Brachiosaurus medía unos veintidós metros, y los huevos de saurópodo que se han encontrado son así de chicos.', ir: '#brachiosaurus', mas: 'Conocer a Brachiosaurus' },
       { id: 'placas', donde: 'stegosaurus', pregunta: '¿Para qué servían esas placas rojas?', respuesta: 'Quizá para lucirse o para regular su temperatura: todavía se discute. Para defenderse tenía otra cosa, cuatro púas en la cola.', ir: '#stegosaurus', mas: 'Conocer a Stegosaurus' },
@@ -23,7 +23,7 @@ export const SALAS = [
   },
   {
     id: 'botanica', nombre: 'Botánica', lema: 'Un jardín que puedes abrir por dentro', tinte: '#8fdc9a', fondo: '#f7f2e4', giro: 0.1,
-    texto: 'Cincuenta y ocho plantas que cambian con los meses. Ábreles la raíz, el tronco, la flor y el fruto, y mira qué hay adentro.',
+    texto: 'Setenta y cuatro plantas que cambian con los meses. Ábreles la raíz, el tronco, la flor y el fruto, y mira qué hay adentro.',
     curiosas: [
       { id: 'jacaranda', donde: 'jacaranda', pregunta: '¿Quién pintó de morado las calles de México?', respuesta: 'Un jardinero japonés, Tatsugoro Matsumoto. Propuso plantar jacarandas, que son de Sudamérica, y hoy florecen entre febrero y abril.', ir: '#jacaranda', mas: 'Abrir la jacaranda' },
       { id: 'girasol', donde: 'girasol', pregunta: '¿Cuántas flores hay en un girasol?', respuesta: 'Más de mil en los grandes. Lo que llamas flor es un ramo: cada puntito del centro es una flor completa.', ir: '#girasol', mas: 'Contar sus espirales' },
