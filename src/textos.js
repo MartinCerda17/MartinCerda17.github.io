@@ -5,7 +5,7 @@ export const BIENVENIDA = FRASES.join(' ')
 export const SALAS = [
   {
     id: 'meridiano', nombre: 'Meridiano', lema: 'La Tierra de hoy y la de los imperios', tinte: '#4f9dff', fondo: '#06121f', giro: -1.1,
-    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: treinta imperios y culturas crecen y se acaban frente a ti.',
+    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: {{meridiano.relatos|ellos}} imperios y culturas crecen y se acaban frente a ti.',
     curiosas: [
       { id: 'aguacate', donde: [19.4, -102], pregunta: '¿A dónde se van los aguacates de México?', respuesta: 'De cada diez dólares que México ganó con ellos en 2024, casi nueve vinieron de Estados Unidos. Pero también llegaron a Japón, a Kuwait y a otros cincuenta países.', ir: '#comercio/MEX/080440/exp', mas: 'Seguir sus rutas' },
       { id: 'roma', donde: [41.9, 12.5], pregunta: '¿Quién fue el último emperador de Roma?', respuesta: 'En Occidente, Rómulo Augústulo, que era casi un niño. En el año 476, un jefe militar le quitó el trono. Al oriente, el Imperio siguió casi mil años más.', ir: '#historia/romano', mas: 'Ver crecer a Roma' },
@@ -14,7 +14,7 @@ export const SALAS = [
   },
   {
     id: 'mesozoico', nombre: 'Mesozoico', lema: 'Dinosaurios sueltos en su propio bosque', tinte: '#e3a552', fondo: '#0c1410', giro: 1.43,
-    texto: 'Métete entre los árboles del Triásico, el Jurásico y el Cretácico, y encuentra a los 32 dinosaurios que viven ahí. Toca a uno y te cuenta su historia.',
+    texto: 'Métete entre los árboles del Triásico, el Jurásico y el Cretácico, y encuentra a los {{mesozoico.dinos}} dinosaurios que viven ahí. Toca a uno y te cuenta su historia.',
     curiosas: [
       { id: 'huevo', donde: 'brachiosaurus', pregunta: '¿De qué tamaño era el huevo de un gigante así?', respuesta: 'Cabía entre tus dos manos. Un Brachiosaurus medía unos veintidós metros, y los huevos de saurópodo que se han encontrado son así de chicos.', ir: '#brachiosaurus', mas: 'Conocer a Brachiosaurus' },
       { id: 'placas', donde: 'stegosaurus', pregunta: '¿Para qué servían esas placas rojas?', respuesta: 'Quizá para lucirse o para regular su temperatura: todavía se discute. Para defenderse tenía otra cosa, cuatro púas en la cola.', ir: '#stegosaurus', mas: 'Conocer a Stegosaurus' },
@@ -33,7 +33,7 @@ export const SALAS = [
   {
     // Los datos salen de Espacio/datos y de Espacio/src/temas.js, con su fuente; «peso» comprueba que sigan ahí.
     id: 'espacio', nombre: 'Espacio', lema: 'Del Sistema Solar a la Vía Láctea', tinte: '#ffcf7d', fondo: '#04060d', giro: 0,
-    texto: 'Mira los planetas donde están hoy y viaja a 56 momentos: eclipses, cometas, misiones. Aléjate hasta ver toda la Vía Láctea. Esta esfera es un dibujo: aquí nada está a su tamaño.',
+    texto: 'Mira los planetas donde están hoy y viaja a {{espacio.sucesos}} momentos: eclipses, cometas, misiones. Aléjate hasta ver toda la Vía Láctea. Esta esfera es un dibujo: aquí nada está a su tamaño.',
     curiosas: [
       { id: 'galaxia', donde: 'aqui', marca: 'Estás aquí', pregunta: '¿En qué parte de la Vía Láctea vivimos?', respuesta: 'En un brazo pequeño, a medio camino entre el centro y la orilla. Nadie la ha fotografiado desde fuera, porque estamos adentro: este dibujo sigue los mapas de sus brazos.', ir: '#galaxia', mas: 'Alejarse para verla' },
       { id: 'anillos', donde: 'saturno', pregunta: '¿Qué tan gruesos son los anillos de Saturno?', respuesta: 'Casi nada: los principales suelen medir unos 10 metros de alto. De orilla a orilla, en cambio, abarcan unos 273,600\u00a0km. Son trozos de hielo y roca.', ir: '#saturno', mas: 'Conocer Saturno' },
@@ -49,9 +49,14 @@ export const COSAS = {
 }
 export const CLASE = [
   { sala: 'botanica', lista: [['¿Quién visita a las flores?', '3.º de primaria a secundaria · 30\u00a0min', '#clase/visitantes'], ['¿Cómo comen las plantas?', '4.º de primaria a secundaria · 35\u00a0min', '#clase/comida'], ['La milpa: un equipo de plantas', '3.º a 6.º de primaria · 30\u00a0min', '#clase/milpa']] },
-  { sala: 'mesozoico', lista: [['¿Reconocen a estos cinco dinosaurios?', 'Reto para jugar en equipo', '#clase'], ['¿Quién era más largo que un T. rex?', 'Comparar tamaños', '#comparar'], ['¿Qué plantas había en cada época?', 'Flora de tres periodos', '#plantas']] },
+  { sala: 'mesozoico', lista: [['¿Cuánto saben del Mesozoico?', 'Reto de cinco preguntas en equipo', '#clase'], ['¿Quién era más largo que un T. rex?', 'Comparar tamaños', '#comparar'], ['¿Qué plantas había en cada época?', 'Flora de tres periodos', '#plantas']] },
   { sala: 'meridiano', lista: [['¿A dónde viajan los aguacates de México?', 'Rutas de comercio', '#comercio/MEX/080440/exp'], ['¿Cuánto carbonato de litio viaja de Chile a China?', 'Línea del tiempo', '#comercio/CHL/283691/exp/CHL-CHN/2017'], ['¿Cómo creció y cómo cayó Tenochtitlan?', 'Historia del Imperio mexica', '#historia/mexica']] },
   { sala: 'espacio', lista: [['¿Por qué se hizo de noche a mediodía en 2024?', 'El eclipse total que cruzó México', '#suceso/eclipse-mexico-2024'], ['¿Cuánto tarda un mensaje en llegar a la Voyager 1?', 'Distancias medidas con luz', '#voyager-1'], ['¿Qué pasa si una roca choca con un planeta?', 'Experimento para predecir y probar', '#roca']] },
+]
+// Las dos guías en PDF. El archivo, su nombre y su peso están en src/comun/pdf.js; los hace y los actualiza `npm run guias`.
+export const GUIAS = [
+  { texto: 'Todo lo que hay en las cinco páginas y cómo se maneja, paso a paso.', trae: ['La pantalla de cada sala, parte por parte', 'Los controles con ratón, dedo y teclado', 'Trucos, ideas para la clase y qué hacer si algo falla'] },
+  { texto: 'Para usarlo junto al museo, con lápiz en mano.', trae: ['Misiones para niños de 6 a 11 años', 'Retos para adolescentes de 12 a 17', 'Pasaporte, diploma y respuestas'] },
 ]
 // Lo que se puede escuchar: el mismo texto que está en pantalla.
 export const NARRADO = { bienvenida: BIENVENIDA, ...Object.fromEntries(SALAS.flatMap((s) => s.curiosas.map((c) => [c.id, c.respuesta]))) }

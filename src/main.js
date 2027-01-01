@@ -3,6 +3,7 @@
 import { COSAS, SALAS } from './textos.js'
 import { atmosphere } from './sonido.js'
 import { nivelDeEquipo } from './vivo/ritmo.js'
+import { recorrido } from './guia.js'
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], Q = new URLSearchParams(location.search)
 const gal = $('#inicio'), lienzo = $('#lienzo'), letrero = $('.letrero'), quieto = matchMedia('(prefers-reduced-motion: reduce)'), tacto = matchMedia('(pointer: coarse)')
 const SALA = Object.fromEntries(SALAS.map((s) => [s.id, s])), COSA = Object.fromEntries(SALAS.flatMap((s) => s.curiosas.map((c) => [c.id, { ...c, sala: s.id }]))), TOTAL = Object.keys(COSA).length
@@ -19,7 +20,7 @@ function avisa(t, s = 4.5) { const a = $('#aviso'); a.textContent = t; a.classLi
 let relojL = 0
 function rotula(x, y, texto, liga) {
   $('b', letrero).textContent = texto; const a = $('a', letrero); a.textContent = liga ? liga[0] : ''; if (liga) a.href = liga[1]
-  letrero.hidden = false; const w = letrero.offsetWidth, W = gal.clientWidth; letrero.style.translate = `${Math.max(10, Math.min(W - w - 10, x - w / 2))}px ${Math.max(70, y - 70)}px`
+  letrero.hidden = false; const w = letrero.offsetWidth, W = gal.clientWidth; letrero.style.translate = `${Math.max(10, Math.min(W - w - 10, x - w / 2))}px ${Math.max(foco ? $('.volver').offsetTop + 52 : 70, y - 70)}px`
   clearTimeout(relojL); relojL = setTimeout(() => (letrero.hidden = true), 5200)
 }
 
@@ -36,18 +37,24 @@ const LUGAR = (k, i) => (i < 0 ? k + 1 : k === i ? 'centro' : (k < i ? 'antes' :
 let porTecla = false
 function acerca(id, { historia = true, teclado = false } = {}) {
   if (id === foco) return
-  const antes = foco, i = SALAS.findIndex((s) => s.id === id); foco = id; gal.dataset.foco = id; letrero.hidden = true; if (abierta) cierra()
+  const antes = foco, i = SALAS.findIndex((s) => s.id === id); foco = id; if (id) G.noInvita(); gal.dataset.foco = id; letrero.hidden = true; if (abierta) cierra()
   SALAS.forEach((s, k) => { $(`.mundo[data-sala="${s.id}"]`).dataset.lugar = LUGAR(k, i); const f = $(`[data-ficha="${s.id}"]`), si = s.id === id; f.classList.toggle('abierta', si); f.inert = !si; if (si) f.scrollTop = 0 })
   $('.volver').hidden = !id; S.calla(); subtitula(S.habla, true); V?.foco(id || null)
   for (const p of $$('.punto')) p.classList.toggle('ve', false)
   // El botón de regresar del navegador siempre lleva de una esfera a todas.
-  if (historia) antes ? history.replaceState(history.state, '', '#' + (id || 'inicio')) : history.pushState({ todas: 1 }, '', '#' + id)
+  if (historia && !G.capas) antes ? history.replaceState(history.state, '', '#' + (id || 'inicio')) : history.pushState({ todas: 1 }, '', '#' + id)
   if (id && teclado) $(`#f-${id}`).focus({ preventScroll: true })
   else if (!id && teclado) $(`.mundo[data-sala="${antes}"] .esfera`).focus({ preventScroll: true })
 }
 const segunUrl = () => { acerca(SALA[location.hash.slice(1)] ? location.hash.slice(1) : '', { historia: false, teclado: porTecla }); porTecla = false }
 function aleja(teclado) { if (!foco) return; S.toca(0); if (history.state?.todas) { porTecla = teclado; history.back() } else acerca('', { teclado }) }
-addEventListener('popstate', segunUrl); addEventListener('hashchange', segunUrl)
+addEventListener('popstate', () => {
+  if (queda) { history.replaceState(history.state, '', '#' + queda); queda = '' }
+  if (history.state?.guia) return G.capas || G.abre() // se llegó con «adelante»
+  if (G.capas && (!foco || G.hoja)) G.cierra()
+  if (G.capas) { acerca('', { historia: false }); anotaGuia() } else segunUrl()
+})
+addEventListener('hashchange', () => { if (!history.state?.guia) location.hash === '#guia' && !G.capas ? enlaceGuia() : segunUrl() })
 
 // ---------- curiosidades ----------
 const vistas = new Set((guarda.lee('museo:curiosas') || '').split(',').filter((x) => COSA[x]))
@@ -60,7 +67,7 @@ function cierra() { const b = $(`.pregunta[data-cosa="${abierta}"]`); if (b) { b
 function abre(id) {
   if (id === abierta) return cierra()
   if (abierta) cierra()
-  const c = COSA[id], b = $(`.pregunta[data-cosa="${id}"]`), r = $('#r-' + id); abierta = id; b.setAttribute('aria-expanded', 'true'); r.inert = false
+  const c = COSA[id], b = $(`.pregunta[data-cosa="${id}"]`), r = $('#r-' + id); abierta = id; letrero.hidden = true; b.setAttribute('aria-expanded', 'true'); r.inert = false
   setTimeout(() => b.closest('li').scrollIntoView({ block: 'nearest', behavior: quieto.matches ? 'auto' : 'smooth' }), 420)
   const p = V?.punto(c.sala, c.donde), e = $(`.mundo[data-sala="${c.sala}"] .esfera`); if (p) { const q = lienzo.getBoundingClientRect(), k = e.getBoundingClientRect(); gal.style.setProperty('--alto', (((p.y + q.top - k.top) / k.height - 0.5) * 2).toFixed(3)) }
   gal.classList.add('asoma'); V?.mira(c.sala, c.donde); if (c.sala === 'mesozoico' && c.donde !== 'ginkgo') ruge(c.donde)
@@ -103,13 +110,32 @@ document.addEventListener('click', (e) => {
   if (d.startsWith('ver:')) { const id = d.slice(4); if (foco !== id) { acerca(id, { teclado }); S.toca(4) } else if (!teclado) tocaMundo(e) }
   else if (d.startsWith('voz:')) S.alterna_voz(d.slice(4))
   else if (d === 'volver') aleja(teclado)
-  else if (d === 'agita') { V?.agita(foco); S.toca(4) }
+  else if (d === 'agita') { agitadas++; V?.agita(foco); S.toca(4) }
+  else if (d === 'guia') G.abre()
+  else if (d === 'recorrido') G.empieza()
   else if (b.dataset.cosa) abre(b.dataset.cosa)
   else if (b.id === 'sonido') S.alterna()
   else if (b.id === 'luz') lampara(b.getAttribute('aria-pressed') !== 'true')
 })
 function lampara(noche) { const b = $('#luz'); b.setAttribute('aria-pressed', noche); b.title = noche ? 'Prender la luz' : 'Apagar la luz'; V?.lampara(noche); S.toca(noche ? 0 : 3) }
-addEventListener('keydown', (e) => { if (e.key === 'Escape') aleja(true) })
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { S.corta(); aleja(true) } })
+
+// ---------- la guía ----------
+// Abierta ocupa un lugar en el historial, para que «atrás» la cierre sin salir del museo. Si se cierra con una esfera de cerca, esa
+// esfera se queda con su lugar: el de la guía, o el de la esfera que ya estaba abierta debajo («queda»).
+let agitadas = 0, queda = ''
+const G = recorrido({
+  foco: () => foco, abierta: () => abierta, agitadas: () => agitadas, viva: () => !!V, giros: () => SALAS.reduce((s, x) => s + (V?.vuelta(x.id) || 0), 0), calla: () => S.corta(), ruta: (id) => (id === 'museo' ? '#inicio' : ruta(id)),
+  acerca(id) { scrollTo({ top: 0, behavior: 'instant' }); acerca(id, { historia: false }) }, limpia: () => acerca('', { historia: false }),
+  puede: () => !foco && scrollY < innerHeight * 0.4 && !document.body.classList.contains('entrando') && $('.subtitulo').hidden, cambia: anotaGuia, quieta: () => gal.offsetHeight <= innerHeight + 1,
+})
+function anotaGuia(como) {
+  const h = history.state
+  if (como === 'idea') return h?.guia && history.replaceState(null, '', location.pathname + location.search) // el enlace pone su propio lugar
+  if (G.capas) { if (!h?.guia) history.pushState({ guia: 1, esfera: !!SALA[location.hash.slice(1)] }, '', '#guia') }
+  else if (h?.guia) { if (foco && !h.esfera) history.replaceState({ todas: 1 }, '', '#' + foco); else { queda = foco; history.back() } }
+}
+function enlaceGuia() { history.replaceState(null, '', '#inicio'); G.abre() }
 
 // ---------- los mundos en 3D ----------
 // Sin tarjeta gráfica se quedan las fotos.
@@ -118,7 +144,8 @@ const nivelDe = (gl) => (tacto.matches && !Q.has('nivel') ? +((navigator.deviceM
 const pide = (src) => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s) })
 let aLaVista = true
 const camina = () => V?.anda(aLaVista && !document.hidden)
-function fotos() { document.body.classList.add('fotos'); S.saluda('bienvenida', 'museo') }
+function fotos() { document.body.classList.add('fotos'); S.saluda('bienvenida', 'museo'); llego() }
+const llego = () => { if (!location.hash || location.hash === '#inicio') G.invita(3200) }
 async function monta() {
   const gl = !navigator.connection?.saveData && lapiz(); if (!gl) return fotos()
   const nivel = nivelDe(gl); gl.getExtension('WEBGL_lose_context')?.loseContext()
@@ -128,7 +155,7 @@ async function monta() {
     rutas: { tierra: globalThis.TIERRA, ligeros: local ? '../../Mesozoico/docs/ligeros/' : 'mesozoico/ligeros/' },
     al: {
       listo(id) { $(`.mundo[data-sala="${id}"] .esfera`).classList.add('lista') },
-      completo() { document.body.classList.add('completa'); S.saluda('bienvenida', 'museo') },
+      completo() { document.body.classList.add('completa'); S.saluda('bienvenida', 'museo'); llego() },
       falla() { document.body.classList.remove('viva'); for (const e of $$('.esfera')) e.classList.remove('lista') },
       // Las luces siguen a lo que señalan; se esconden si queda del otro lado.
       cambia() { if (!foco) return; for (const p of $$(`.punto[data-de="${foco}"]`)) { const r = V.punto(foco, COSA[p.dataset.cosa].donde), aqui = p.dataset.cosa === abierta, si = !!r && !r.fuera && (!aqui || !!p.dataset.marca); if (p.classList.contains('abierto') !== aqui) p.classList.toggle('abierto', aqui); if (r) p.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`; if (p.classList.contains('ve') !== si) p.classList.toggle('ve', si) } },
@@ -138,9 +165,9 @@ async function monta() {
   if (foco) V.foco(foco); camina(); V.construye()
   new IntersectionObserver(([e]) => { aLaVista = e.isIntersecting; camina() }).observe(gal); document.addEventListener('visibilitychange', camina)
   setInterval(() => { if (aLaVista && !document.hidden) S.update(false, $('#luz').getAttribute('aria-pressed') === 'true', (turno += 0.6)) }, 600)
-  globalThis.museo = { V, S, acerca, abre, entra, get foco() { return foco }, vistas }
+  globalThis.museo = { V, S, G, acerca, abre, entra, get foco() { return foco }, vistas }
 }
-segunUrl()
+history.state?.guia ? G.abre() : location.hash === '#guia' ? enlaceGuia() : segunUrl()
 // Primero lo que se lee y se ve; el 3D empieza cuando la página ya está en pantalla.
 const ya = () => (globalThis.requestIdleCallback ? requestIdleCallback(monta, { timeout: 500 }) : setTimeout(monta, 120))
 document.readyState === 'complete' ? ya() : addEventListener('load', ya)

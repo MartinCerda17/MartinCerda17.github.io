@@ -1,0 +1,22 @@
+// Misiones de Mesozoico. Las respuestas se comprobaron en pantalla el 31 de diciembre de 2026.
+const pinta = (colorea, t, d, alt, s) => ({ colorea, t, d, alt, s, r: 'mesozoico/#' + colorea.replace('-linea', ''), datos: ['¿Cómo se llama el tuyo?', '¿Qué comía?', '¿Cuánto medía?'] })
+export const NINOS = { id: 'mesozoico', hojas: [
+  { t: 'Guardabosques del Mesozoico', d: 'Hoy cuidas a los dinosaurios. Encuéntralos, cuéntalos y dales de comer.', misiones: [
+    { t: 'El gigante de la fila', d: 'En Comparar, toca «Todos en fila» y desliza hasta el final. Si no ves su nombre, regresa un poquito. ¿Quién es el más largo y cuántos metros mide?', r: 'mesozoico/#comparar', lineas: 1, s: '{{mesozoico.masLargo}}, con unos {{mesozoico.masLargoM}} metros. Le sigue {{mesozoico.segundo}}, con {{mesozoico.segundoM}}.' },
+    { t: 'Cuenta la manada', d: 'Busca a los dinosaurios de tres cuernos. ¿Cuántos van juntos?', r: 'mesozoico/#cretacico', opciones: ['2', '3', '5', '9'], s: 'Son 5 Triceratops. Lo dice la etiqueta de su manada.' },
+    { t: '¿Qué come Spinosaurus?', d: 'Toca «Alimentar» y mira el río. Dibuja lo que salta del agua.', r: 'mesozoico/#spinosaurus/cerca', caja: 1.05, s: 'Un pez. Spinosaurus tenía mandíbulas largas y dientes en forma de cono, buenos para atraparlos.' },
+    { t: 'La cola que se defiende', d: 'Baja en la ficha de Stegosaurus y toca «2 · Púas». ¿Cuántas púas largas tiene en la cola?', r: 'mesozoico/#stegosaurus/3d', opciones: ['Dos', 'Cuatro', 'Seis', 'Ocho'], s: 'Cuatro. Podían servirle para defenderse.' },
+    { t: 'Un nombre con secreto', d: '¿Qué quiere decir Triceratops? Búscalo entre comillas en su ficha.', r: 'mesozoico/#triceratops', lineas: 1, s: '«Cara con tres cuernos». Tiene dos grandes arriba de los ojos y uno más chico en la nariz.' },
+  ] },
+  pinta('tyrannosaurus-linea', 'Tyrannosaurus rex', 'Nadie sabe de qué color era. Los fósiles no lo dicen, así que decides tú.', 'Contorno de Tyrannosaurus rex para colorear', 'T. rex comía carne y medía unos {{mesozoico.rexM}} metros.'),
+  pinta('triceratops-linea', 'Triceratops', '¿El escudo de su cabeza servía para presumir? Píntalo como si quisiera que todos lo vieran.', 'Contorno de Triceratops para colorear', 'Triceratops comía plantas y medía unos {{mesozoico.triM}} metros.'),
+  pinta('stegosaurus-linea', 'Stegosaurus', 'Tenía placas en la espalda y púas en la cola. Escoge colores para que se esconda o para que se luzca.', 'Contorno de Stegosaurus para colorear', 'Stegosaurus comía plantas y medía unos {{mesozoico.stegoM}} metros.'),
+] }
+export const JOVENES = { id: 'mesozoico', hojas: [
+  { t: 'Pruebas, no películas', d: 'Trabaja como en paleontología: usa fechas, medidas y dudas.', misiones: [
+    { t: '¿Quién está más cerca de T. rex?', d: 'Compara a Stegosaurus con Tyrannosaurus y anota cuántos millones de años los separan. ¿Hace cuánto vivió T. rex? Búscalo en su ficha. Entonces, ¿está más cerca de Stegosaurus o de ti?', r: 'mesozoico/#comparar', lineas: 2, s: 'De ti. Entre Stegosaurus y T. rex hay unos {{mesozoico.stegoRex}} millones de años. Entre T. rex y hoy hay {{mesozoico.rexEdad}}.' },
+    { t: 'Mismo valle, distinto mundo', d: 'Toca el título «Jurásico», arriba, y lee sus lugares. ¿Pudo un Dilophosaurus encontrarse con un Stegosaurus? Demuéstralo con fechas.', r: 'mesozoico/#jurasico', cuadro: [['Dinosaurio', 'Lugar', 'Hace cuánto'], [['Dilophosaurus', '', ''], ['Stegosaurus', '', '']]], lineas: 1, s: 'No. Dilophosaurus es de Kayenta, hace {{mesozoico.diloEdad}} millones de años. Stegosaurus es de Morrison, hace {{mesozoico.stegoEdad}}. Los separan {{mesozoico.diloStego}} millones de años. El valle junta varios lugares para poder recorrerlos.' },
+    { t: 'El Velociraptor de verdad', d: 'Lee su ficha y separa lo que muestran los fósiles de lo que se dedujo. ¿Qué le corregirías al del cine?', r: 'mesozoico/#velociraptor', cuadro: [['Lo dicen los fósiles', 'Se dedujo o se imaginó'], [['', ''], ['', '']]], lineas: 1, s: 'Fósiles: era chico, de unos {{mesozoico.velociM}} m, y su brazo tiene marcas de plumas. Deducido: su peso, unos siete kilos, el largo de las plumas, el color y la voz. Al del cine le sobran metros y le faltan plumas.' },
+    { t: 'Mide a un gigante', d: '¿Cuántas personas de 1.5 m, acostadas en fila, igualan a Diplodocus? ¿Por qué tu resultado es aproximado?', r: 'mesozoico/#diplodocus', lineas: 2, s: '{{mesozoico.diplodocusM}} ÷ 1.5 da un poco más de {{mesozoico.personas}} personas. Es aproximado porque casi nunca aparece un esqueleto completo.' },
+  ] },
+] }

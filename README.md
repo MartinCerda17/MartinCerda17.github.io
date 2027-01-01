@@ -1,6 +1,6 @@
 # Museo de Mundos
 
-**[Abrir el museo](https://martincerda17.github.io/)** · [Actividades de clase](https://martincerda17.github.io/#clase)
+**[Abrir el museo](https://martincerda17.github.io/)** · [Actividades de clase](https://martincerda17.github.io/#clase) · [Guía del museo (PDF)](https://martincerda17.github.io/guia-del-museo.pdf) · [Cuaderno de misiones (PDF)](https://martincerda17.github.io/cuaderno-de-misiones.pdf)
 
 Cuatro salas interactivas en español para explorar en casa o en la escuela. En la portada, cada una vive dentro de una esfera de cristal: gírala, tócala y entra.
 
@@ -16,6 +16,13 @@ Las esferas se dibujan en vivo. En la de Meridiano hay nubes, luces de ciudades 
 
 La música es tranquila y empieza con el primer toque. Cada sala que ya tiene voz da la bienvenida una sola vez por visita; Espacio todavía no la tiene. El botón de la bocina apaga todo y las otras salas lo recuerdan.
 
+## Aprender a usarlo
+
+Cada página tiene un botón **Guía**, el del signo de interrogación. Abre un recorrido que se hace tocando: señala un control, lo usas y sigue. Al terminar ganas el sello de esa sala; son cinco. Ahí mismo están los controles y dos PDF gratis:
+
+- **Guía del museo**: qué hay en cada sala, la pantalla parte por parte, los controles con ratón, dedo y teclado, ideas para la clase y qué hacer si algo falla.
+- **Cuaderno de misiones**: retos para niños de 6 a 11 años y para adolescentes de 12 a 17, con hojas para colorear, pasaporte, diploma y respuestas. Cada código abre justo el lugar de la misión.
+
 ## Desarrollo
 
 Con Node.js 22 y Chrome instalados: `npm ci`, `npm run build` y `npm test`. Si Chrome está en otra ruta, define `CHROME_PATH`. GitHub Pages sirve `docs` en la rama principal. Para probar los enlaces en tu computadora, las cinco carpetas deben estar juntas: `MuseoDeMundos`, `Meridiano`, `Mesozoico`, `Botanica` y `Espacio`.
@@ -25,16 +32,19 @@ Con Node.js 22 y Chrome instalados: `npm ci`, `npm run build` y `npm test`. Si C
 | `npm run build` | Compila `src` en `docs` |
 | `npm test` | Recorrido con ratón, dedo y teclado, una visita por la portada y las salas, tamaños de pantalla, sonido, peso, enlaces y fluidez. Tarda alrededor de un minuto |
 | `URL=https://martincerda17.github.io/ npm test -- enlaces visita recorrido` | Lo mismo, pero contra el sitio publicado. Conviene después de cada publicación |
-| `node taller/fotos.mjs` | Retrata las esferas y la imagen que se comparte en redes. Con un nombre, como `espacio`, retrata solo esa. Después hay que compilar |
+| `node taller/fotos.mjs` | Retrata las esferas y la imagen que se comparte en redes. Con un nombre, como `espacio`, retrata solo esa. Compila antes y después |
+| `npm run guias` | Pone al día la Guía y el Cuaderno: lee las salas, cuenta, retrata lo que cambió, arma los PDF y dice qué revisar. Todo está en [GUIAS.md](GUIAS.md) |
 | `npm run voces` | Dice qué historias tienen voz, cuáles faltan y cuántos créditos quedan. No gasta |
 
 - `src/textos.js` tiene todo lo que se lee. `src/pagina.js` arma la página con eso.
 - `src/vitrina.js` dibuja las cuatro esferas. `src/esfera.js` es el cristal, y `src/tierra.js`, `src/jurasico.js`, `src/vergel.js` y `src/cosmos.js` son los mundos de adentro.
 - `src/vivo` y `src/comun` son copias exactas de [Botánica](https://github.com/MartinCerda17/botanica). `src/animal.js`, `src/manada.js` y `src/sonido.js` son copias de Mesozoico. Se cambian allá y se reparten con `npm run motor` desde Botánica.
+- `src/guia.js` tiene los pasos del recorrido de la portada. La tarjeta, la hoja y el pasaporte son de `src/comun/guia.js`.
+- `taller/guias` tiene lo que se lee en los PDF: `textos` (una sala por archivo), `misiones` (con sus respuestas), `general.mjs` y `palabras.mjs`. Sus cifras salen de los datos de las salas, y `pruebas/pdf.mjs` revisa que sigan iguales.
 - `taller/voces.mjs` graba las historias de todas las salas con ElevenLabs. Grabar cuesta créditos, y por eso siempre pide un tope. Las tomas originales quedan en `taller/tomas`, que no se publica. `taller/eses.mjs` mide qué tan clara es la «s» de una voz antes de pagarla.
 - Las reglas con las que se construyen las salas están en [ESTANDAR.md](ESTANDAR.md).
 
-La primera vista pesa alrededor de 305 kB. Los mundos llegan después, y toda la portada ocupa 2.5 MB.
+La primera vista pesa alrededor de 305 kB. Los mundos llegan después. Toda la portada ocupa 3.9 MB, contando los dos PDF, que solo se bajan si alguien los pide.
 
 ## Créditos
 

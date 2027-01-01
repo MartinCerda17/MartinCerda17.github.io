@@ -5,7 +5,11 @@ import { pathToFileURL } from 'node:url'
 import puppeteer from 'puppeteer-core'
 import { assert, espera, fin } from './base.mjs'
 import { CLASE, COSAS, SALAS } from '../src/textos.js'
-const CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica', espacio: 'Espacio' }, L = [...SALAS.flatMap((s) => s.curiosas.map((c) => [s.id, c.ir])), ...CLASE.flatMap((g) => g.lista.map((x) => [g.sala, x[2]])), ...Object.entries(COSAS).flatMap(([s, o]) => Object.values(o).map((x) => [s, x[1]]))].filter((x, i, a) => a.findIndex((y) => y[0] === x[0] && y[1] === x[1]) === i)
+import { JOVENES, NINOS } from '../taller/guias/misiones.mjs'
+import { GENERAL } from '../taller/guias/general.mjs'
+// Las misiones del Cuaderno y las actividades de la Guía también se abren: sus códigos ya van impresos.
+const PDF = [...[...NINOS, ...JOVENES].flatMap((g) => g.hojas.flatMap((h) => (h.misiones || []).map((m) => m.r))), ...GENERAL.cierre.clase.find((x) => x.tabla).tabla[1].map((f) => f[3])].filter((r) => /^\w+\/#/.test(r)).map((r) => r.split('/#')).map(([s, h]) => [s, '#' + h])
+const CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica', espacio: 'Espacio' }, L = [...SALAS.flatMap((s) => s.curiosas.map((c) => [s.id, c.ir])), ...CLASE.flatMap((g) => g.lista.map((x) => [g.sala, x[2]])), ...Object.entries(COSAS).flatMap(([s, o]) => Object.values(o).map((x) => [s, x[1]])), ...PDF].filter((x, i, a) => a.findIndex((y) => y[0] === x[0] && y[1] === x[1]) === i)
 const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] }); process.on('exit', () => chrome.process()?.kill('SIGKILL'))
 const mal = []
 await Promise.all(Object.entries(CARPETA).map(async ([id, c]) => {

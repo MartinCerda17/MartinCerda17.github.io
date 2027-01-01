@@ -27,7 +27,7 @@ export async function abre({ lienzo, mundos, nivel = 2, calma = false, rutas, al
   let armado = false, foco = null, activo = 0, corre = false, u = 0, cuadro = 0, velo = 0, veloM = 0
   const toca = (s = 2.5) => (activo = max(activo, G.t + s)), rit = ritmo(1, (r) => { G.calidad(r.pr); G.turnos = r.ligero || !nivel })
   for (const [i, m] of mundos.entries()) {
-    const a = G.agrega(m.el, m.tinte); Object.assign(a, { id: m.id, mano: m.giro || 0, meta: null, incM: 0, ve: 0, veM: 0, fase: i * 1.9, vaiven: 1, quieta: 0, espera: 0 }); Q[m.id] = a; arrastra(a)
+    const a = G.agrega(m.el, m.tinte); Object.assign(a, { id: m.id, mano: m.giro || 0, meta: null, incM: 0, ve: 0, veM: 0, fase: i * 1.9, vaiven: 1, quieta: 0, espera: 0, vuelta: 0 }); Q[m.id] = a; arrastra(a)
   }
   // Girar con el dedo o el ratón, con un poco de inercia. Un toque sin arrastrar sigue siendo un clic.
   function arrastra(a) {
@@ -37,13 +37,13 @@ export async function abre({ lienzo, mundos, nivel = 2, calma = false, rutas, al
       if (!p || v.pointerId !== p.id) return
       const dx = v.clientX - p.x, dy = v.clientY - p.y, dt = max(4, v.timeStamp - p.t) / 1000
       if (!p.anda) { if (hypot(v.clientX - p.x0, v.clientY - p.y0) < 7) return; p.anda = true; e.setPointerCapture(p.id); e.classList.add('girando'); a.meta = null; a.vel = 0 }
-      const k = 1.15 / a.r; a.mano -= dx * k; if (v.pointerType === 'mouse' || foco) a.incM = max(-0.06, min(0.42, a.incM + dy * k * 0.5)); a.inc = a.incM
+      const k = 1.15 / a.r; a.mano -= dx * k; a.vuelta += abs(dx * k); if (v.pointerType === 'mouse' || foco) a.incM = max(-0.06, min(0.42, a.incM + dy * k * 0.5)); a.inc = a.incM
       p.v += ((-dx * k) / dt - p.v) * 0.4; p.x = v.clientX; p.y = v.clientY; p.t = v.timeStamp; a.vaiven = 0; a.espera = 14; toca()
     })
     const suelta = (v) => { if (!p || v.pointerId !== p.id) return; if (p.anda) { comio = v.type === 'pointerup'; a.vel = calma || v.timeStamp - p.t > 90 ? 0 : max(-3.6, min(3.6, p.v * 0.8)); e.classList.remove('girando'); toca(4) } p = null }
     e.addEventListener('pointerup', suelta); e.addEventListener('pointercancel', suelta)
     e.addEventListener('click', (v) => { if (comio) { v.stopImmediatePropagation(); v.preventDefault(); comio = false } }, true)
-    e.addEventListener('keydown', (v) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[v.key]; if (!s) return; v.preventDefault(); a.meta = null; a.vaiven = 0; a.espera = 14; if (calma) a.mano += s * 0.3; else a.vel += s * 1.3; toca(4) })
+    e.addEventListener('keydown', (v) => { const s = { ArrowLeft: -1, ArrowRight: 1 }[v.key]; if (!s) return; v.preventDefault(); a.meta = null; a.vaiven = 0; a.espera = 14; a.vuelta += 0.3; if (calma) a.mano += s * 0.3; else a.vel += s * 1.3; toca(4) })
   }
   // La página decide dónde va cada esfera; aquí solo se lee.
   function acomoda() { const c = lienzo.getBoundingClientRect(); for (const a of L) { const b = a.el.getBoundingClientRect(), x = (b.left + b.right) / 2 - c.left, y = (b.top + b.bottom) / 2 - c.top, r = b.width / 2; if (abs(x - a.x) + abs(y - a.y) + abs(r - a.r) > 0.05) toca(0.3); a.x = x; a.y = y; a.r = max(2, r) } }
@@ -112,6 +112,7 @@ export async function abre({ lienzo, mundos, nivel = 2, calma = false, rutas, al
       }
       a.m.mira?.(6); a.m.llama?.(donde)
     },
+    vuelta: (id) => Q[id]?.vuelta ?? 0, // cuánto la giró alguien, sin contar lo que gira sola
     suelta(id) { const a = Q[id]; if (a) a.meta = null },
     // Dónde queda en pantalla algo de adentro. fuera: quedó del otro lado.
     punto(id, donde) {

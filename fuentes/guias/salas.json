@@ -1,0 +1,319 @@
+{
+ "meridiano": {
+  "manejo": [
+   [
+    "Girar el globo",
+    "Arrastra",
+    "Arrastra con un dedo",
+    "Flechas"
+   ],
+   [
+    "Acercar y alejar",
+    "Rueda, o los botones + y −",
+    "Pellizca, o los botones + y −",
+    "+ y −"
+   ],
+   [
+    "Abrir un país",
+    "Clic",
+    "Toca",
+    "/ y escribe su nombre"
+   ],
+   [
+    "Ver sus estados",
+    "Otro clic en el país",
+    "Tócalo otra vez",
+    "Tab hasta el botón dorado y Enter"
+   ],
+   [
+    "Buscar",
+    "La lupa",
+    "La lupa",
+    "/ o Ctrl K"
+   ],
+   [
+    "Viajar en Historia",
+    "▶ y las flechas de la barra",
+    "▶ y las flechas de la barra",
+    "Espacio, [ y ]"
+   ],
+   [
+    "Cerrar o regresar",
+    "La X o «atrás» del navegador",
+    "La X o el gesto «atrás»",
+    "Esc"
+   ]
+  ],
+  "pasos": [
+   "Gira el mundo",
+   "Acércate",
+   "Toca un país",
+   "Míralo por dentro",
+   "Vuelven los dinosaurios",
+   "Mueve los continentes",
+   "Cae el asteroide",
+   "Marcha con Aníbal",
+   "Sigue a Aníbal",
+   "Busca lo que quieras",
+   "El mundo es tuyo"
+  ],
+  "secciones": [
+   "Explorar",
+   "Países",
+   "Recursos",
+   "Comercio",
+   "Historia",
+   "Dinosaurios",
+   "Comparar",
+   "Estudiar"
+  ],
+  "cuenta": {
+   "recursos": 29
+  }
+ },
+ "museo": {
+  "manejo": [
+   [
+    "Girar una esfera",
+    "Arrastra",
+    "Arrastra hacia un lado",
+    "Flechas"
+   ],
+   [
+    "Verla de cerca",
+    "Clic",
+    "Toca",
+    "Tab y Enter"
+   ],
+   [
+    "Ver todas",
+    "Todos los mundos",
+    "Todos los mundos",
+    "Esc"
+   ],
+   [
+    "Música y voz",
+    "Botón de la bocina",
+    "Botón de la bocina",
+    "Tab y Enter"
+   ]
+  ],
+  "pasos": [
+   "Gira un mundo",
+   "Acércate",
+   "Busca las luces",
+   "Agítala",
+   "Vuelve a verlas todas",
+   "Entra a una sala"
+  ],
+  "secciones": [],
+  "cuenta": {}
+ },
+ "espacio": {
+  "manejo": [
+   [
+    "Girar la vista",
+    "Arrastra",
+    "Arrastra con un dedo",
+    "Flechas"
+   ],
+   [
+    "Acercarte o alejarte",
+    "Rueda, o + y −",
+    "Dos dedos, o + y −",
+    "+ y −"
+   ],
+   [
+    "Visitar un mundo",
+    "Clic en él o en su nombre",
+    "Toca el mundo o su nombre",
+    "Tab y Enter"
+   ],
+   [
+    "Buscar",
+    "Botón Mundos",
+    "Botón Mundos",
+    "/"
+   ],
+   [
+    "Detener el tiempo",
+    "Botón de pausa",
+    "Botón de pausa",
+    "Espacio"
+   ],
+   [
+    "Escoger una fecha",
+    "Clic en la fecha",
+    "Toca la fecha",
+    "Tab hasta la fecha"
+   ],
+   [
+    "Cerrar lo abierto",
+    "La X",
+    "La X o el gesto de regresar",
+    "Esc"
+   ]
+  ],
+  "pasos": [
+   "Gira el espacio",
+   "Vuela a Saturno",
+   "Vuela a Saturno",
+   "Acércate a sus anillos",
+   "Tu peso en la Luna",
+   "Acelera el tiempo",
+   "Vive un eclipse",
+   "Mira tu cielo",
+   "Sal de la galaxia",
+   "Vuelve a casa"
+  ],
+  "secciones": [
+   "Mundos",
+   "Sucesos",
+   "Naves",
+   "Cielo",
+   "Experimentos"
+  ],
+  "cuenta": {
+   "mundos": 66
+  }
+ },
+ "botanica": {
+  "manejo": [
+   [
+    "Mover el jardín",
+    "Arrastra",
+    "Arrastra con un dedo",
+    "Flechas"
+   ],
+   [
+    "Girar y ver hacia arriba",
+    "Rueda de flechas, o arrastra con el botón derecho",
+    "Dos dedos",
+    "Q y E, R y F"
+   ],
+   [
+    "Acercarte o alejarte",
+    "Rueda del ratón",
+    "Pellizca",
+    "+ y −"
+   ],
+   [
+    "Caminar",
+    "Botón de huellas y clic en el suelo",
+    "Botón de huellas y toca el suelo",
+    "Botón de huellas y W A S D"
+   ],
+   [
+    "Abrir una planta",
+    "Clic en ella o en su dibujo",
+    "Tócala, o toca su dibujo",
+    "Tab y Enter"
+   ],
+   [
+    "Girar una lámina",
+    "Arrastra",
+    "Arrastra",
+    "Flechas"
+   ],
+   [
+    "Cerrar o regresar",
+    "La X, o «atrás»",
+    "La X, o «atrás»",
+    "Esc"
+   ]
+  ],
+  "pasos": [
+   "Mueve el jardín",
+   "Mueve el jardín",
+   "Entra a una colección",
+   "Entra a una colección",
+   "Haz pasar los meses",
+   "Haz pasar los meses",
+   "Que caiga la noche",
+   "Que caiga la noche",
+   "Camina de noche",
+   "Camina de noche",
+   "Abre una planta",
+   "Hazla crecer",
+   "Desarma la flor",
+   "Hay mucho más"
+  ],
+  "secciones": [
+   "Jardín",
+   "Herbario",
+   "Laboratorio",
+   "Clase"
+  ],
+  "cuenta": {
+   "laminas": 359
+  }
+ },
+ "mesozoico": {
+  "manejo": [
+   [
+    "Moverte",
+    "Arrastra",
+    "Arrastra con un dedo",
+    "Flechas o W A S D"
+   ],
+   [
+    "Acercarte",
+    "Rueda, o los botones + y −",
+    "Separa dos dedos",
+    "+ y −"
+   ],
+   [
+    "Girar y mirar arriba",
+    "Clic derecho y arrastra, o la rueda de flechas",
+    "Gira o desliza dos dedos",
+    "Q, E, R y F"
+   ],
+   [
+    "Conocer un animal o una planta",
+    "Clic",
+    "Tócalo",
+    "Tab y Enter"
+   ],
+   [
+    "Caminar",
+    "Botón de los pasos y clic en el suelo",
+    "Botón de los pasos y toca el suelo",
+    "Botón de los pasos y W A S D"
+   ],
+   [
+    "De cerca: rugir, comer, coletazo y rocas",
+    "Sus cuatro botones",
+    "Sus cuatro botones",
+    "R, C, V y X"
+   ],
+   [
+    "Cerrar o regresar",
+    "La X, o «atrás»",
+    "La X, o el gesto «atrás»",
+    "Esc"
+   ]
+  ],
+  "pasos": [
+   "Recorre el valle",
+   "Acércate",
+   "Toca un dinosaurio",
+   "Míralo de cerca",
+   "Juega con él",
+   "Que se haga de noche",
+   "Vuelve al valle",
+   "Camina entre ellos",
+   "Viaja en el tiempo",
+   "Ahora sigue tú"
+  ],
+  "secciones": [
+   "Valle",
+   "Dinosaurios",
+   "Plantas",
+   "Comparar",
+   "Modo clase"
+  ],
+  "cuenta": {
+   "crias": 13
+  }
+ }
+}

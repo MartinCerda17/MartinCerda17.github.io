@@ -1,0 +1,71 @@
+{
+ "museo": {
+  "paginas": 5,
+  "salas": 4,
+  "curiosas": 12,
+  "actividades": 12
+ },
+ "meridiano": {
+  "paises": 244,
+  "relatos": 30,
+  "imperios": 18,
+  "culturas": 12,
+  "dinos": 32,
+  "productos": 5600,
+  "desde": "2017",
+  "hasta": "2024",
+  "estados": 3025,
+  "divididos": 176,
+  "recursos": 29
+ },
+ "mesozoico": {
+  "dinos": 32,
+  "plantas": 64,
+  "valles": 4,
+  "voces": 15,
+  "masLargo": "Diplodocus",
+  "masLargoM": 26,
+  "segundo": "Brachiosaurus",
+  "segundoM": 22,
+  "personas": 17,
+  "rexEdad": 67,
+  "rexM": 12,
+  "triM": 9,
+  "stegoM": 9,
+  "stegoEdad": 150,
+  "stegoRex": 83,
+  "diloEdad": 184,
+  "diloStego": 34,
+  "diplodocusM": 26,
+  "velociM": 1.8,
+  "crias": 13
+ },
+ "botanica": {
+  "plantas": 74,
+  "colecciones": 8,
+  "voces": 46,
+  "lecciones": 10,
+  "corta": 25,
+  "larga": 40,
+  "mes1": "mayo",
+  "mes1N": 32,
+  "mes2": "abril",
+  "mes2N": 30,
+  "mayoFlor": 32,
+  "mayoFruto": 15,
+  "octubreFlor": 14,
+  "octubreFruto": 40,
+  "laminas": 359
+ },
+ "espacio": {
+  "naves": 29,
+  "sucesos": 56,
+  "eclipses": 7,
+  "cometas": 11,
+  "rocas": 13,
+  "misiones": 15,
+  "ciudades": 15,
+  "escalas": 8,
+  "mundos": 66
+ }
+}

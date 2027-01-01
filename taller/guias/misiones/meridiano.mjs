@@ -1,0 +1,18 @@
+// Misiones de Meridiano. Las respuestas se comprobaron en pantalla el 31 de diciembre de 2026.
+export const NINOS = { id: 'meridiano', hojas: [
+  { t: 'Capitanes del globo', d: 'Gira la Tierra. Hoy viajas por el espacio y por el tiempo.', misiones: [
+    { t: 'El gemelo de Jalisco', d: '¿Qué país mide casi lo mismo que Jalisco? Después busca al gemelo de tu estado. La Ciudad de México no tiene: si vives ahí, escoge otro.', r: 'meridiano/#estados/MEX/jalisco', cuadro: [['Estado', 'País gemelo'], [['Jalisco', ''], ['', '']]], s: 'Chequia. Jalisco mide 80,226 km² y Chequia 78,865.' },
+    { t: 'El suelo que viajó', d: 'En la ficha del T. rex, toca «Cuando vivía». ¿Cuántos kilómetros se ha movido ese suelo?', r: 'meridiano/#dinos/tyrannosaurus', opciones: ['29', '290', '2,900', '29,000'], s: 'Unos 2,900 km. Los continentes se mueven muy despacio, pero han tenido 67 millones de años.' },
+    { t: 'La roca que cambió todo', d: 'Toca la llama de la línea del tiempo. ¿Dónde cayó la roca? ¿Qué dinosaurios sobrevivieron?', r: 'meridiano/#dinos', lineas: 1, s: 'En Chicxulub, Yucatán. Medía unos 10 km de ancho. Sobrevivieron las aves.' },
+    { t: 'Elefantes en la montaña', d: 'Toca «Ver» sobre el mapa y sigue a Aníbal. Luego baja y lee. ¿Cuántos elefantes llevaba y cuántos días tardó en cruzar los Alpes?', r: 'meridiano/#historia/cartago/-218', cuadro: [['Elefantes', 'Días'], [['', '']]], s: '37 elefantes y unos quince días.' },
+    { t: 'El mundo en 1500', d: 'Ocho historias pasaban al mismo tiempo. Encuentra las cuatro que nacieron en América.', r: 'meridiano/#historia/mundo/1500', lineas: 2, s: 'La Triple Alianza mexica, el Imperio inca, el Mundo maya y el Estado purépecha.' },
+  ] },
+] }
+export const JOVENES = { id: 'meridiano', hojas: [
+  { t: 'Datos con dos lados', d: 'Los números cuentan una historia. Aquí te toca discutirla.', misiones: [
+    { t: '¿Quién tiene el litio?', d: 'Abre Recursos y elige Litio. ¿Quién va primero en cada lista? Bolivia sale solo en una: ¿por qué tener un mineral no es lo mismo que producirlo?', r: 'meridiano/', cuadro: [['Producción', 'Reservas', 'Recursos'], [['', '', '']]], lineas: 1, s: 'Producción, Australia. Reservas, Chile. Recursos, Estados Unidos. Una reserva es la parte que hoy se puede y conviene sacar. Bolivia tiene mucho recurso, pero no aparece en las otras dos listas.' },
+    { t: 'Un solo cliente', d: 'Compara a quién le vendía México aguacates en 2018 y en 2024. ¿Se repartió la venta o se concentró? Da un argumento a favor y uno en contra.', r: 'meridiano/#comercio/MEX/080440/exp/2018', cuadro: [['Año', 'Venta total', 'Parte de Estados Unidos'], [['2018', '', ''], ['2024', '', '']]], lineas: 2, s: '2018: 2.85 mil millones de dólares y 75 %. 2024: 4.01 y 86.6 %. Creció y se concentró. A favor: es un mercado enorme. En contra: casi toda la venta depende de un solo cliente.' },
+    { t: '1521 desde dos lados', d: 'Lee la pestaña «La caída». Luego regresa a «Viaje» y toca «Otra mirada a 1521». ¿Quiénes pelearon contra Tenochtitlan? Discute esta frase: «los españoles conquistaron solos a los mexicas».', r: 'meridiano/#historia/mexica/1521', lineas: 2, s: 'La frase es falsa. La mayor parte de los combatientes fueron aliados indígenas, como los de Tlaxcala. También pesaron la viruela y la falta de agua y comida.' },
+    { t: 'Una canasta con pocos huevos', d: 'Mira qué exportó Chile en 2024. ¿Qué parte suman sus dos primeros productos? ¿Qué pasaría si bajara el precio del cobre?', r: 'meridiano/#comercio/CHL/todos/exp', lineas: 2, s: 'Los dos son de cobre: 31 y 17.16 mil millones de un total de 101.24. Suman casi 48 %. Si el precio del cobre baja 10 %, el total baja casi 5 %.' },
+  ] },
+] }

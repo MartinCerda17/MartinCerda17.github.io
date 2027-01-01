@@ -27,7 +27,7 @@ try {
   for (const s of SALAS) {
     await di((id) => museo.acerca(id), s.id); await espera(300)
     for (const x of s.curiosas) {
-      await di((id) => document.querySelector(`.pregunta[data-cosa=${id}]`).click(), x.id); await espera(500); n++
+      await di((id) => document.querySelector(`.pregunta[data-cosa=${id}]`).click(), x.id); await espera(500); await p.waitForFunction((id) => document.getElementById('r-' + id).offsetHeight > 60, { timeout: 5000 }, x.id).catch(() => {}); n++
       const r = await di((id) => { const b = document.querySelector(`.pregunta[data-cosa=${id}]`), d = document.getElementById('r-' + id); return [b.getAttribute('aria-expanded'), d.offsetHeight > 60, d.inert, document.querySelectorAll('.pregunta[aria-expanded=true]').length, document.getElementById('cuenta').innerText] }, x.id)
       // Nuestro lugar en la galaxia se señala con su nombre mientras la pregunta está abierta; las demás luces se esconden al abrirse.
       if (s.id === 'espacio') { await espera(1500); const b = await di((id) => { const e = document.querySelector(`.punto[data-cosa=${id}]`), t = e.querySelector('b'); return [e.classList.contains('ve'), t ? +getComputedStyle(t).opacity > 0.9 && t.innerText : ''] }, x.id); assert.deepEqual(b, x.id === 'galaxia' ? [true, 'Estás aquí'] : [false, ''], x.id) }

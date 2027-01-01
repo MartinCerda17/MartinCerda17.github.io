@@ -7,7 +7,7 @@ export const espera = (n) => new Promise((r) => setTimeout(r, n))
 // Dice qué se comprobó y termina: un navegador que tarda en cerrar no deja la prueba esperando.
 export const fin = (dice, mal = 0) => { console.log(dice); process.exit(mal) }
 export const direccion = process.env.URL || pathToFileURL(process.cwd() + '/docs/index.html').href
-export async function abre(ruta = '', { w = 1440, h = 810, dpr = 1, movil = false, q = '?nivel=2', quieto = false, args = [], lista = true } = {}) {
+export async function abre(ruta = '', { w = 1440, h = 810, dpr = 1, movil = false, q = '?nivel=2', quieto = false, args = [], lista = true, guia = false } = {}) {
   const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--disable-background-networking', '--ignore-gpu-blocklist', '--allow-file-access-from-files', ...args] })
   // Pase lo que pase con la prueba, el navegador se cierra con ella: él y sus procesos auxiliares, que son su mismo grupo.
   const proceso = chrome.process()
@@ -20,6 +20,8 @@ export async function abre(ruta = '', { w = 1440, h = 810, dpr = 1, movil = fals
   const p = await chrome.newPage(), errores = []
   // Las pruebas entran sin bienvenida; de que suene una sola vez se encarga «visita», en la portada.
   await p.evaluateOnNewDocument(() => { try { sessionStorage.setItem('museo:saludos', 'no') } catch { /* sin memoria */ } })
+  // La invitación al recorrido estorbaría a las demás; «guia» sí la revisa.
+  if (!guia) await p.evaluateOnNewDocument(() => { try { localStorage.setItem('museo:guia', '{"no":1}') } catch { /* sin memoria */ } })
   await p.setViewport({ width: w, height: h, deviceScaleFactor: dpr, isMobile: movil, hasTouch: movil })
   if (quieto) await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
   p.on('pageerror', (e) => { errores.push(e.message); console.log('error', e.message.slice(0, 300), (e.stack || '').split('\n')[1]) })

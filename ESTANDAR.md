@@ -45,6 +45,9 @@ Así se construyen las salas del Museo de Mundos: las que ya existen y las que v
 - Cada vista tiene su dirección para compartir.
 - El botón «atrás» del navegador, que en el celular es un gesto, cierra lo que está abierto y solo sale de la sala cuando ya no queda nada. Lo resuelve `src/comun/regreso.js`.
 
+- Se aprende tocando. Cada sala tiene su botón Guía con un recorrido corto: la tarjeta señala el control de verdad, pide usarlo y pone la palomita cuando pasó. Lo resuelve `src/comun/guia.js`, y cada sala escribe sus pasos en `src/guia.js`.
+- El recorrido se ofrece una sola vez por sala, sin robar el foco ni tapar lo que asombra. «Ahora no» lo quita en todas. Ningún paso se cumple solo, y `pruebas/guia.mjs` los hace todos con ratón y con dedo.
+
 ## 5. Dice la verdad
 
 - Cada dato lleva una fuente que se puede abrir. Primero museos, universidades, artículos e institutos; las enciclopedias abiertas, de apoyo.
@@ -65,7 +68,7 @@ Así se construyen las salas del Museo de Mundos: las que ya existen y las que v
 ## 7. El código
 
 - JavaScript en módulos, CSS y HTML, compilados con esbuild. Lo que queda en `docs/index.html` nunca se edita a mano.
-- Lo que comparten las salas vive una sola vez, en [Botánica](https://github.com/MartinCerda17/botanica): `src/vivo` son las plantas y el paisaje, y `src/comun` la música, la voz y el botón «atrás». Se cambia allá, se reparte con `npm run motor` y se compilan las salas que lo usan.
+- Lo que comparten las salas vive una sola vez, en [Botánica](https://github.com/MartinCerda17/botanica): `src/vivo` son las plantas y el paisaje, y `src/comun` la música, la voz, la guía y el botón «atrás». Se cambia allá, se reparte con `npm run motor` y se compilan las salas que lo usan.
 - Versiones fijas en `package.json` y `package-lock.json`. Una dependencia nueva necesita una muy buena razón.
 - Los comentarios explican el porqué, en una o dos líneas.
 - Lo que ya nadie usa se quita.
@@ -89,11 +92,11 @@ Estos son los topes que vigilan las pruebas; lo normal es quedar bastante abajo.
 - La fluidez se mide con la calidad de computadora, también en pantalla retina. Si la prueba adelanta el reloj, que sea con pasos cortos: con pasos largos la sala cree que el equipo es lento, baja su calidad y el resultado engaña.
 - Un error que alguien encontró a ojo deja una prueba que lo atrape la próxima vez.
 - Toda prueba cierra su navegador, también cuando falla.
-- Una sala nueva trae, por lo menos, pruebas de peso, tamaños de pantalla, recorrido, sonido y fluidez.
+- Una sala nueva trae, por lo menos, pruebas de peso, tamaños de pantalla, recorrido, guía, sonido y fluidez.
 
 ## 9. Se publica con permiso
 
-1. `npm run build` y `npm test` sin fallas, y las capturas revisadas.
+1. `npm run build` y `npm test` sin fallas, y las capturas revisadas. La Guía y el Cuaderno al día: `npm run guias`, en `MuseoDeMundos`.
 2. Permiso de quien mantiene el museo, para ese cambio en particular.
 3. Primero la sala que tiene los archivos y después la que los usa. La portada muestra dinosaurios de Mesozoico, así que Mesozoico va antes.
 4. Ya en línea, se abre el sitio y se prueba en un celular de verdad.
@@ -105,3 +108,4 @@ Estos son los topes que vigilan las pruebas; lo normal es quedar bastante abajo.
 3. Copia de Botánica la estructura: `src`, `pruebas`, `taller`, `docs`, `compilar.mjs`. Súmala a `motor.mjs` para que reciba lo compartido.
 4. Pon los topes de peso y fluidez desde el primer día.
 5. Agrégala a la portada con su esfera, sus tres preguntas y sus actividades de clase.
+6. Escribe su recorrido, su sello, sus páginas en la Guía del museo y sus misiones en el Cuaderno. `npm run guias -- nueva` deja listos esos archivos; lo demás está en [GUIAS.md](GUIAS.md).

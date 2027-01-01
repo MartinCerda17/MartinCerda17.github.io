@@ -15,12 +15,13 @@ const { PI, sin, cos, hypot, sqrt, max } = Math, TAU = PI * 2
 const RA = 9, CY = 3, LADO = 20, TIBIO = new Color(1.12, 0.97, 0.76)
 // Camas de flores: [especie, x, z, radio en x, radio en z, giro, separación, talla mínima, talla máxima]
 const CAMAS = [['tulipan', -3.7, 4.2, 1.9, 0.75, 0.55, 0.23, 0.9, 1.2], ['lavanda', 0.2, 6.6, 1.7, 0.55, -0.05, 0.42, 0.85, 1.15], ['amapola', 6.0, -0.8, 0.95, 1.5, 0.25, 0.3, 0.85, 1.2], ['alcatraz', 0.95, 2.1, 0.75, 0.45, 0.8, 0.42, 0.7, 0.95], ['tulipan', 2.6, -6.4, 1.7, 0.6, 0.35, 0.25, 0.9, 1.15], ['amapola', -4.6, -5.6, 1.5, 0.7, -0.6, 0.32, 0.85, 1.2]]
-const LAGO = [3.0, 3.1], CAMINO = [[-7.6, 5.2], [-5.6, 2.4], [-3.4, 1.2], [-1.0, 0.9], [0.6, -0.6], [2.2, -1.7], [4.6, -1.9], [7.6, -3.4], [9, -4]]
+// La jacaranda, lejos del cristal: con su copa completa no lo toca por ningún lado.
+const JAC = [-1.0, -1.25, 0.72], LAGO = [3.0, 3.1], CAMINO = [[-7.6, 5.2], [-5.6, 2.4], [-3.4, 1.2], [-1.0, 0.9], [0.6, -0.6], [2.2, -1.7], [4.6, -1.9], [7.6, -3.4], [9, -4]]
 const dentro = ([, x, z, a, b, g], X, Z, k = 1) => { const c = cos(g), s = sin(g), u = (X - x) * c + (Z - z) * s, w = -(X - x) * s + (Z - z) * c; return hypot(u / a, w / b) < k }
 function plano() {
   const N = 512, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), p = (x) => (x / LADO + 0.5) * N; g.fillStyle = '#000'; g.fillRect(0, 0, N, N)
   g.filter = 'blur(2px)'; g.fillStyle = 'rgb(0,0,255)'; for (const [, x, z, a, b, gi] of CAMAS) { g.save(); g.translate(p(x), p(z)); g.rotate(gi); g.beginPath(); g.ellipse(0, 0, (a * 1.12 * N) / LADO, (b * 1.2 * N) / LADO, 0, 0, TAU); g.fill(); g.restore() }
-  g.fillStyle = 'rgb(0,150,0)'; g.beginPath(); g.arc(p(-1.7), p(-1.9), (1.0 * N) / LADO, 0, TAU); g.fill()
+  g.fillStyle = 'rgb(0,150,0)'; g.beginPath(); g.arc(p(JAC[0]), p(JAC[1]), (1.0 * N) / LADO, 0, TAU); g.fill()
   g.strokeStyle = 'rgb(255,0,0)'; g.lineWidth = (0.95 * N) / LADO; g.lineCap = g.lineJoin = 'round'; g.beginPath(); CAMINO.forEach(([x, z], i) => { const q = CAMINO[i + 1]; if (!i) g.moveTo(p(x), p(z)); else if (q) g.quadraticCurveTo(p(x), p(z), p((x + q[0]) / 2), p((z + q[1]) / 2)); else g.lineTo(p(x), p(z)) }); g.stroke(); return c
 }
 // Raíces, piedritas y una lombriz: lo que pasa debajo de un jardín.
@@ -50,9 +51,9 @@ export async function vergel(R, { q, pausa }) {
   const B = bosque(S, R, { px: 64 }), r = semilla(77), tapa = []
   const planta = (sp, l, { n = 1, detalle = q.detalle, t = [1, 1, 0, 0], sombra = true } = {}) => { const E = especie(R, sp, { px: q.px, corte: q.px, variantes: n, detalle }); E.temporada?.value.set(...t); const g = B.siembra(E, l, { lejos: false, alcance: 4000, celda: 60, sombra }); g.crece.fill(1); return corta(g) }
   const en = (x, z, talla, o = {}) => ({ x, z, y: G.altura(x, z) - 0.02, giro: r() * TAU, talla, azar: r(), v: Math.floor(r() * 4), ...o })
-  planta(JARDIN.jacaranda, [en(-1.7, -1.9, 0.76, { giro: 0.6 })], { t: [0.1, 1, 0, 0] }).id = 'jacaranda'; tapa.push([-1.7, -1.9, 0.6]); await pausa()
-  planta(JARDIN.cerezo, [en(4.5, -4.4, 0.52), en(-6.3, -1.6, 0.36)], { t: [0.05, 1, 0, 0] }).id = 'cerezo'; tapa.push([4.5, -4.4, 0.4], [-6.3, -1.6, 0.3]); await pausa()
-  planta(JARDIN.bugambilia, [en(-1.2, -7.0, 0.62), en(7.1, 2.2, 0.42)], { t: [1, 1, 0, 0] }).id = 'bugambilia'; tapa.push([-1.2, -7, 0.9], [7.1, 2.2, 0.6]); await pausa()
+  planta(JARDIN.jacaranda, [en(...JAC, { giro: 0.6 })], { t: [0.1, 1, 0, 0] }).id = 'jacaranda'; tapa.push([JAC[0], JAC[1], 0.6]); await pausa()
+  planta(JARDIN.cerezo, [en(4.3, -4.2, 0.5), en(-6.1, -1.6, 0.35)], { t: [0.05, 1, 0, 0] }).id = 'cerezo'; tapa.push([4.3, -4.2, 0.4], [-6.1, -1.6, 0.3]); await pausa()
+  planta(JARDIN.bugambilia, [en(-1.2, -5.9, 0.54), en(6.5, 2.0, 0.4)], { t: [1, 1, 0, 0] }).id = 'bugambilia'; tapa.push([-1.2, -5.9, 0.9], [6.5, 2.0, 0.6]); await pausa()
   planta(JARDIN.rosa, [[-5.5, 3.5, 0.8], [-2.2, 2.35, 0.72], [2.0, -3.1, 0.75], [-0.6, 4.6, 0.7], [6.3, -4.6, 0.7]].map(([x, z, k]) => (tapa.push([x, z, 0.5]), en(x, z, k)))).id = 'rosa'; await pausa()
   planta(JARDIN.girasol, [[-6.6, 1.7], [-7.0, 1.0], [-6.4, 0.9], [-7.2, 0.2], [-6.7, 2.4], [-7.0, 2.7], [-6.2, 0.2]].map(([x, z], i) => (tapa.push([x, z, 0.25]), en(x, z, 0.62 + (i % 3) * 0.08, { giro: 0.7 + r() * 0.8 })))).id = 'girasol'; await pausa()
   const camas = new Map()
@@ -61,7 +62,7 @@ export async function vergel(R, { q, pausa }) {
   { const l = []; for (let i = 0; i < 300 && l.length < 11; i++) { const x = LAGO[0] + (r() - 0.5) * 4.6, z = LAGO[1] + (r() - 0.5) * 4.6; if (G.altura(x, z) > -0.28 || l.some((o) => hypot(o.x - x, o.z - z) < 0.62)) continue; l.push(en(x, z, 0.62 + r() * 0.3, { y: 0.02 })) } if (l.length) planta(JARDIN.nenufar, l).id = 'nenufar'; await pausa() }
   // Pasto con volumen: donde no hay camino, camas ni agua.
   const camino = (x, z) => { let m = 9; for (let i = 0; i < CAMINO.length - 1; i++) { const [a, b] = CAMINO[i], [c, d] = CAMINO[i + 1], u = Math.max(0, Math.min(1, ((x - a) * (c - a) + (z - b) * (d - b)) / ((c - a) ** 2 + (d - b) ** 2))); m = Math.min(m, hypot(x - a - (c - a) * u, z - b - (d - b) * u)) } return m }
-  { const l = [], n = Math.round(1500 * q.hierba); for (let i = 0; i < n * 3 && l.length < n; i++) { const a = r() * TAU, R0 = 8.25 * sqrt(r()), x = R0 * sin(a), z = R0 * cos(a); if (G.altura(x, z) < 0.1 || camino(x, z) < 0.62 || CAMAS.some((c) => dentro(c, x, z, 1.1)) || hypot(x + 1.7, z + 1.9) < 0.8) continue; l.push(en(x, z, 0.42 + 0.34 * r())) } planta(ESPECIES.hierba, l, { sombra: false }).id = 'hierba'; await pausa() }
+  { const l = [], n = Math.round(1500 * q.hierba); for (let i = 0; i < n * 3 && l.length < n; i++) { const a = r() * TAU, R0 = 8.25 * sqrt(r()), x = R0 * sin(a), z = R0 * cos(a); if (G.altura(x, z) < 0.1 || camino(x, z) < 0.62 || CAMAS.some((c) => dentro(c, x, z, 1.1)) || hypot(x - JAC[0], z - JAC[1]) < 0.8) continue; l.push(en(x, z, 0.42 + 0.34 * r())) } planta(ESPECIES.hierba, l, { sombra: false }).id = 'hierba'; await pausa() }
   B.limpia(); await pausa()
   const ped = peana(RA, { tono: 0.52 }), vid = cristal(RA, '#8fdc9a', { hor: '#f3e3cb', cen: '#69a6d0', aire: 0.78, piso: -CY / RA }), nev = nevada({ R: RA, cy: CY, n: 320, colores: ['#8d6be0', '#a98bf0', '#7a55cf', '#f3b9cc', '#ffd9e4'], piso: G.altura }), luc = luciernagas({ R: RA, n: 64, piso: (x, z) => max(0, G.altura(x, z)) }); ped.position.y = vid.position.y = CY; S.add(ped, vid, nev.o, luc.o)
   const som = new Vector3(), cen = new Vector3(0, CY * 0.5, 0), v = new Vector3(), rayoT = new Ray(); let uGiro = 9, sombraT = 9

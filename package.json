@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node compilar.mjs",
     "test": "node pruebas/todas.mjs",
+    "guias": "node taller/guias.mjs",
     "voces": "node taller/voces.mjs"
   },
   "license": "UNLICENSED",

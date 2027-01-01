@@ -22,6 +22,7 @@ svg[hidden] { display: none }
 .casa .i { width: 28px; height: 28px; color: var(--laton); stroke-width: 1.5 }
 nav { display: flex; align-items: center; gap: 6px }
 nav .texto { padding: 10px 14px; font-size: 15px; color: #dfe4dd }
+nav #ayuda { width: auto; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 7px; font-size: 15px; border-radius: 99px }
 nav button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #dfe4dd }
 #luz .noche, #luz[aria-pressed='true'] .dia, #sonido .sin, #sonido[aria-pressed='false'] .con { display: none }
 #luz[aria-pressed='true'] .noche, #sonido[aria-pressed='false'] .sin { display: block }
@@ -117,7 +118,7 @@ h1 em { font-style: normal; color: var(--laton) }
 .punto.abierto.vista i { width: 14px; height: 14px; background: #fffaf0; box-shadow: 0 0 0 5px color-mix(in oklab, var(--tinte) 45%, transparent), 0 0 22px 6px color-mix(in oklab, var(--tinte) 60%, transparent) }
 .punto.abierto.vista i::after { animation: onda 4.5s ease-out infinite }
 @keyframes onda { 0% { scale: 1; opacity: .8 } 60%, 100% { scale: 2.3; opacity: 0 } }
-.letrero { position: absolute; z-index: 4; left: 0; top: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: #0b1012e6; border: 1px solid var(--raya); font-size: 15px; white-space: nowrap; animation: asoma .3s var(--suave) }
+.letrero { position: absolute; z-index: 4; left: 0; top: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border-radius: 14px; background: #0b1012e6; border: 1px solid var(--raya); max-width: calc(100% - 20px); padding-block: 8px; font-size: 15px; line-height: 1.35; animation: asoma .3s var(--suave) }
 .letrero[hidden] { display: none }
 .letrero b { font-weight: 560 }
 .letrero a { display: inline-flex; align-items: center; min-height: 44px; color: var(--laton); font-weight: 560 }
@@ -127,6 +128,8 @@ h1 em { font-style: normal; color: var(--laton) }
 .subtitulo { position: absolute; z-index: 5; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); translate: -50% 0; display: grid; align-items: center; width: max-content; max-width: min(620px, calc(100vw - 32px)); min-height: 44px; padding: 8px 18px; border-radius: 14px; background: #0b1012d9; text-align: center; text-wrap: balance; font-size: 18px; line-height: 1.4; pointer-events: none }
 .subtitulo span { animation: asoma .35s }
 .subtitulo:not([hidden]) + .borde .cuenta { opacity: 0 }
+/* Mientras hay subtítulo, la invitación al recorrido se sube. */
+body:has(.subtitulo:not([hidden])) .guiaI { --gI: auto 16px calc(66px + env(safe-area-inset-bottom)) auto }
 .subtitulo[hidden] { display: none }
 .borde { position: absolute; z-index: 3; inset: auto 28px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 14.5px; color: var(--niebla) }
 .cuenta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; transition: opacity .4s }
@@ -139,7 +142,7 @@ h1 em { font-style: normal; color: var(--laton) }
 .voz { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px 0 13px; border-radius: 99px; border: 1px solid var(--raya); font-size: 15px; font-weight: 540 }
 .linea .voz { min-height: 38px }
 /* En el celular, la bienvenida es un botón redondo junto a la luz y el sonido. */
-.chica { display: none }
+.chica, .mini { display: none }
 .chica .voz { padding: 0; border: 0 }
 .chica .vozI { width: 24px; height: 24px }
 .chica .vozT { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -148,10 +151,23 @@ h1 em { font-style: normal; color: var(--laton) }
 .fotos :is([data-do='agita'], .ficha h3, #luz) { display: none }
 .fotos .curiosas { margin-top: 24px }
 
+/* ---------- las guías en PDF ---------- */
+.pdf { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(28px, 4vw, 72px) }
+.pdf > li { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: clamp(20px, 2.4vw, 36px); align-items: center }
+.tapa { display: block; border-radius: 5px 9px 9px 5px; box-shadow: 0 22px 50px #000a, 0 2px 0 #fff3 inset; transition: translate .4s var(--suave) }
+.tapa img { display: block; width: 100%; height: auto; border-radius: inherit }
+.pdf h3 { font-size: clamp(24px, 2vw, 30px) }
+.pdf p { margin-top: 8px; color: #dfe3da }
+.pdf div ul { margin: 14px 0 18px; font-size: 15px; color: var(--niebla) }
+.pdf div li { padding: 7px 0; border-top: 1px solid var(--raya); text-wrap: pretty }
+.pdf small { margin-left: 14px; font-size: 14.5px; color: var(--niebla) }
+.pdf .boton, .vivo .boton { --tinte: var(--laton) }
+.vivo { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 18px; color: var(--niebla) }
+
 /* ---------- para la clase ---------- */
-.clase, .museo { padding: clamp(72px, 12vh, 128px) max(28px, 6vw) 0; max-width: 1400px; margin: auto }
+.clase, .museo, .guias { padding: clamp(72px, 12vh, 128px) max(28px, 6vw) 0; max-width: 1400px; margin: auto }
 .cabeza { display: grid; gap: 12px; max-width: 34em }
-.clase h2, .museo h2 { font-size: clamp(32px, 3.6vw, 52px) }
+.clase h2, .museo h2, .guias h2 { font-size: clamp(32px, 3.6vw, 52px) }
 .cabeza p, .museo p { font-size: 18px; color: var(--niebla) }
 .grupos { margin-top: 44px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px clamp(24px, 2.6vw, 44px) }
 .grupo h3 { display: flex; align-items: flex-end; gap: 14px; padding-bottom: 16px; font-size: 26px; color: color-mix(in oklab, var(--tinte) 60%, var(--crema)) }
@@ -167,18 +183,17 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-i
 footer .casa { font-size: 18px; color: var(--crema) }
 footer div { display: flex; gap: 24px }
 footer div a { min-height: 44px; display: inline-flex; align-items: center }
-#aviso { position: fixed; z-index: 20; left: 50%; bottom: 84px; translate: -50% 12px; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 14px; background: var(--crema); color: #14201c; font-weight: 540; opacity: 0; visibility: hidden; transition: opacity .3s, translate .4s var(--suave), visibility .3s }
+#aviso { position: fixed; z-index: 20; left: 50%; bottom: 84px; translate: -50% 12px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 20px; border-radius: 14px; background: var(--crema); color: #14201c; font-weight: 540; opacity: 0; visibility: hidden; transition: opacity .3s, translate .4s var(--suave), visibility .3s }
 #aviso.ve { opacity: 1; visibility: visible; translate: -50% 0 }
 
 /* Al entrar a una sala, la esfera crece hasta cubrir la pantalla. */
 .entrando .mundo[data-lugar='centro'] { --x: 50%; --y: 50%; --r: 74vmax }
 .entrando :is(.ficha, .volver, .borde, .puntos, .barra, .letrero), .entrando .galeria::before, .entrando .galeria::after { opacity: 0 !important; transition: opacity .25s }
 .entrando .esfera { transition: left .9s cubic-bezier(.6, 0, .7, .4), top .9s cubic-bezier(.6, 0, .7, .4), width .9s cubic-bezier(.6, 0, .7, .4), height .9s cubic-bezier(.6, 0, .7, .4) }
-.velo { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .45s .4s }
-.entrando .velo { opacity: 1 }
 
 @media (hover: hover) {
   nav .texto:hover, .baja:hover, footer a:hover, .letrero a:hover { color: var(--laton) }
+  .tapa:hover { translate: 0 -4px }
   nav button:hover, .boton.suave:hover, .voz:hover { background: #f7f1e322 }
   .entra:hover { background: color-mix(in oklab, var(--tinte) 22%, transparent) }
   .boton:not(.suave):hover { background: color-mix(in oklab, var(--tinte) 45%, #fff6e4) }
@@ -187,6 +202,7 @@ footer div a { min-height: 44px; display: inline-flex; align-items: center }
   .volver:hover { border-color: #f7f1e355 }
 }
 
+@media (max-width: 1000px) { .grupos { grid-template-columns: 1fr 1fr } }
 /* ---------- celular y tableta de pie ---------- */
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
   .barra { height: 58px; padding-inline: 16px }
@@ -227,9 +243,14 @@ footer div a { min-height: 44px; display: inline-flex; align-items: center }
   .subtitulo { left: 16px; right: 68px; translate: none; width: auto; max-width: none; padding: 0; background: none; font-size: 16px; text-align: left }
   .grupos, .museo { grid-template-columns: 1fr }
   .grupos { gap: 40px }
-  .clase, .museo { padding-inline: 20px }
+  .clase, .museo, .guias { padding-inline: 20px }
+  .pdf { grid-template-columns: 1fr } .pdf > li { grid-template-columns: minmax(96px, 30%) 1fr; align-items: start } .pdf small { display: block; margin: 9px 0 0 }
+  nav #ayuda { width: 44px; padding: 0; justify-content: center } #ayuda span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   footer { padding-inline: 20px }
 }
+/* Celular: cuatro botones de 44 px y el nombre en un renglón. En el más angosto la bienvenida queda en la sección «El museo». */
+@media (max-width: 480px) { .casa .i { display: none } .casa { white-space: nowrap; font-size: clamp(16px, 4.5vw, 20px) } nav { gap: 0 } }
+@media (max-width: 359px) { .chica { display: none } .museo .mini { display: block } }
 /* Tableta de pie: sobra lugar, los letreros respiran. */
 @media (max-width: 820px) and (max-height: 600px) and (max-aspect-ratio: 1/1) { .rotulo p { display: none } }
 @media (min-width: 640px) and (max-aspect-ratio: 1/1) { .mundo:is([data-lugar='1'], [data-lugar='2'], [data-lugar='3'], [data-lugar='4']) { --r: min(20vw, 11.4svh) } .mundo:is([data-lugar='3'], [data-lugar='4']) { --y: 64.5% } .rotulo { width: 46vw } .rotulo p { font-size: 16px } .grupos { grid-template-columns: 1fr 1fr } }
@@ -237,6 +258,7 @@ footer div a { min-height: 44px; display: inline-flex; align-items: center }
 @media (min-width: 821px) and (max-width: 1279px) and (min-height: 521px) and (min-aspect-ratio: 1/1) { .rotulo p { min-height: 2lh } }
 /* ---------- celular acostado ---------- */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  body:has(.subtitulo:not([hidden])) .guiaI { --gI: auto 16px calc(57% - min(10.7vw, 27svh) * 1.36 + 40px) auto }
   .galeria { min-height: 320px }
   .barra { height: 50px; padding-inline: max(16px, env(safe-area-inset-left)) }
   .casa { font-size: clamp(16px, 2.6vw, 20px); gap: 8px }

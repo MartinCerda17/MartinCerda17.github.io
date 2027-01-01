@@ -1,0 +1,17 @@
+// Misiones de Botánica. Las respuestas se comprobaron en pantalla el 31 de diciembre de 2026.
+export const NINOS = { id: 'botanica', hojas: [
+  { t: 'Detective de plantas', d: 'Las plantas guardan secretos en el tronco, en la flor y en el fruto. Ábrelas.', misiones: [
+    { t: 'El mes con más flores', d: 'Mueve el punto de los meses y mira el número de «En flor». ¿Qué mes gana y con cuántas plantas?', r: 'botanica/#mes/1', cuadro: [['Mes ganador', 'Plantas en flor'], [['', '']]], s: '{{botanica.mes1|Letra}}, con {{botanica.mes1N}} plantas en flor. Le sigue {{botanica.mes2}}, con {{botanica.mes2N}}.' },
+    { t: 'Los cumpleaños de un árbol', d: 'Un árbol suma un anillo cada año. Mueve «Cuenta los anillos» hasta el final. ¿Cuántos años tiene este encino?', r: 'botanica/#encino/tallo', opciones: ['14', '24', '44', '104'], s: 'Tiene 44 años. Sus años difíciles fueron el 19, el 20, el 32 y el 33: ahí los anillos son más delgados.' },
+    { t: 'Un cacao por dentro', d: 'Toca «Partir a la mitad» y dibuja lo que ves.', r: 'botanica/#cacao/fruto', caja: 1.05, s: 'El fruto se llama mazorca. Adentro hay una pulpa blanca y dulce que rodea las semillas. Con ellas se hace el chocolate.' },
+    { t: 'Una flor para un colibrí', d: 'Diseña una flor que visite un colibrí. Pista: le gusta el rojo, no busca olor y su pico es muy largo. ¿Qué escogiste?', r: 'botanica/#inventada', cuadro: [['Forma', 'Color', 'Aroma', 'Abre'], [['', '', '', '']]], s: 'Una que funciona: forma de tubo, color rojo, sin olor y abierta de día. Hay otras combinaciones.' },
+  ] },
+] }
+export const JOVENES = { id: 'botanica', hojas: [
+  { t: 'Laboratorio verde', d: 'Mide, cambia una sola cosa a la vez y explica lo que pasa.', misiones: [
+    { t: 'Un grado importa', d: 'Prueba estos ángulos y anota el «Espacio aprovechado», abajo de la barra. ¿Por qué 120° hace filas? Busca otro ángulo que también llegue a 100 %.', r: 'botanica/#laboratorio/angulo', cuadro: [['Ángulo', '120°', '136.5°', '137.5°', '138.5°'], [['Espacio', '', '', '', '']]], lineas: 2, s: '120°: 4 %. 136.5°: 53 %. 137.5°: 100 %. 138.5°: 21 %. Como 120° es un tercio de vuelta, cada tercera semilla cae en la misma dirección. Otro que llega a 100 % es 99.5°.' },
+    { t: 'La fábrica que se cierra', d: 'En la fábrica de azúcar, toca «Mañana de sol», «Noche» y «Sequía». En la sequía hay sol y hay aire. ¿Por qué se detiene?', r: 'botanica/#laboratorio/azucar', lineas: 2, s: 'La hoja cierra sus estomas para no perder agua. Pero por ahí también entra el CO₂ y, sin él, no fabrica azúcar. De noche se detiene por falta de luz.' },
+    { t: 'Primero flores, después frutos', d: 'Compara mayo con octubre. ¿Cuántas plantas tienen flor y cuántas fruto? Propón una explicación.', r: 'botanica/#mes/5', cuadro: [['Mes', 'En flor', 'Con fruto'], [['Mayo', '', ''], ['Octubre', '', '']]], lineas: 1, s: 'Mayo: {{botanica.mayoFlor}} con flor y {{botanica.mayoFruto}} con fruto. Octubre: {{botanica.octubreFlor}} y {{botanica.octubreFruto}}. El fruto se forma a partir de la flor y tarda en madurar, por eso su mejor mes llega después.' },
+    { t: 'Dos grandes grupos', d: 'Compara la hoja del maíz con la del frijol, y la flor de la azucena con la del cerezo. Encuentra dos pistas para separar monocotiledóneas y eudicotiledóneas.', r: 'botanica/#maiz/hoja', lineas: 2, s: 'Maíz y azucena, monocotiledóneas: nervios paralelos y flores de tres en tres. Frijol y cerezo, eudicotiledóneas: nervios en red y flores de cinco en cinco. Son pistas, con excepciones.' },
+  ] },
+] }

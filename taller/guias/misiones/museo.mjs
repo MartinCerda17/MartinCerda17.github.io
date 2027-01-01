@@ -1,0 +1,16 @@
+// Misiones de la portada. r: dirección que abre el código. Las respuestas se comprobaron en pantalla el 31 de diciembre de 2026.
+export const NINOS = { id: 'museo', hojas: [
+  { t: 'Las {{museo.salas|letra}} esferas', d: 'Empieza aquí. Abre la portada, gira las esferas y busca lo que esconden.', misiones: [
+    { t: 'Cuenta a los dinosaurios', d: 'Abre la esfera del bosque y gírala despacio. ¿Cuántos dinosaurios hay? Toca uno para saber su nombre.', r: '#mesozoico', opciones: ['Uno', 'Dos', 'Tres', 'Diez'], lineas: 1, s: 'Son tres: un Brachiosaurus, el del cuello largo, y dos Stegosaurus, uno grande y su cría.' },
+    { t: '¿Quién vive bajo el jardín?', d: 'Busca en la tierra del jardín, entre las raíces, algo rosa y delgadito. Dibuja al animal que encuentres.', r: '#botanica', caja: 1.15, s: 'Una lombriz. Bajo el bosque de los dinosaurios, en cambio, hay un esqueleto enterrado.' },
+    { t: 'Agítalas todas', d: 'Toca Agitar en cada esfera y anota qué vuela.', r: '#botanica', cuadro: [['Esfera', '¿Qué vuela?'], [['La Tierra', ''], ['El bosque', ''], ['El jardín', ''], ['Los planetas', '']]], s: 'En la Tierra, chispas doradas y blancas. En el bosque, hojas. En el jardín, pétalos. En los planetas, chispas de colores, y además corren más rápido.' },
+    { t: 'Cita con un cometa', d: 'En la esfera de los planetas, abre la pregunta del cometa Halley. ¿En qué año vuelve? ¿Cuántos años vas a cumplir tú?', r: '#espacio', lineas: 1, s: 'Vuelve en 2061. A ese año réstale el año en que naciste. Si naciste en 2018, vas a cumplir 43.' },
+  ] },
+] }
+export const JOVENES = { id: 'museo', hojas: [
+  { t: 'Medir y dudar', d: 'Tres retos que empiezan en la portada.', misiones: [
+    { t: 'Relojes de sol', d: 'Toca México en la Tierra. Si se abre una pregunta, tócalo otra vez: sale su longitud y su hora según el sol. Anótalas. Haz lo mismo en otros dos lugares lejanos. La Tierra gira 15 grados por hora: ¿coincide la diferencia? Si un lugar está al oeste y otro al este, suma sus longitudes. Si al del este le sale una hora menor, allá ya es mañana: súmale 24.', r: '#meridiano', cuadro: [['Lugar', 'Longitud', 'Hora según el sol'], [['México', '', ''], ['', '', ''], ['', '', '']]], lineas: 1, s: 'Sí coincide. Un ejemplo: entre 99° O y 37° E hay 136 grados; 136 ÷ 15 da unas 9 horas. Tu reloj no marca lo mismo que el sol porque la hora oficial es la misma en toda una zona del país.' },
+    { t: 'Un modelo de los anillos', d: 'Abre la pregunta de los anillos de Saturno y anota su grueso y su ancho. Si los hicieras de cartón de 1 milímetro, ¿de qué ancho tendría que ser tu modelo?', r: '#espacio', lineas: 2, s: 'Miden unos 10 metros de grueso y 273,600 km de orilla a orilla: son 27 millones de veces más anchos que gruesos. Con cartón de 1 mm, el modelo mediría unos 27 kilómetros.' },
+    { t: '¿Qué tan seguros estamos?', d: 'Lee la pregunta de las placas del Stegosaurus. Anota las palabras que muestran duda. ¿Qué es un hecho y qué es una hipótesis?', r: '#mesozoico', cuadro: [['Es un hecho', 'Es una hipótesis'], [['', ''], ['', '']]], lineas: 1, s: 'Es un hecho que tenía placas y púas: hay fósiles. Para qué servían las placas es una hipótesis; por eso la respuesta dice «quizá» y «todavía se discute».' },
+  ] },
+] }

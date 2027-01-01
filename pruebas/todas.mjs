@@ -8,9 +8,10 @@ const corre = (n) => new Promise((ok) => {
   let s = ''
   const alto = setTimeout(() => { s += '\nSe detuvo a los 90 segundos.'; h.kill('SIGTERM'); setTimeout(() => h.kill('SIGKILL'), 4000).unref() }, 90000)
   for (const c of [h.stdout, h.stderr]) c.on('data', (d) => (s += d))
-  h.on('close', (c) => { clearTimeout(alto); c = c === 0 ? 0 : 1; if (c) mal.push(n); console.log((c ? '✗ ' : '✓ ') + n.padEnd(12) + ((Date.now() - t) / 1000).toFixed(1).padStart(5) + ' s  ' + s.trim().split('\n').join('\n' + ' '.repeat(24))); ok() })
+  h.on('close', (c) => { clearTimeout(alto); c = c === 0 ? 0 : 1; if (c) mal.push(n); console.log((c ? '✗ ' : '✓ ') + n.padEnd(16) + ((Date.now() - t) / 1000).toFixed(1).padStart(5) + ' s  ' + s.trim().split('\n').join('\n' + ' '.repeat(28))); ok() })
 })
-const L = pide.length ? pide : ['peso', 'recorrido', 'enlaces', 'visita', 'tamanos', 'sonido', 'dedo', 'fluidez'], juntas = L.filter((n) => n !== 'fluidez')
+const PARTES = { guia: ['guia recorre', 'guia casos'], atras: ['museo', 'mesozoico', 'botanica', 'espacio', 'comun'].map((x) => 'atras ' + x) }
+const L = pide.length ? pide.flatMap((n) => PARTES[n] ?? n) : ['peso', 'pdf', 'recorrido', 'enlaces', 'visita', ...PARTES.guia, ...PARTES.atras, 'tamanos', 'sonido', 'dedo', 'fluidez'], juntas = L.filter((n) => n !== 'fluidez')
 // De cuatro en cuatro: con más ventanas a la vez la computadora se satura y los tiempos mienten.
 await Promise.all([0, 1, 2, 3].map(async () => { while (juntas.length) await corre(juntas.shift()) }))
 if (L.includes('fluidez')) await corre('fluidez')
