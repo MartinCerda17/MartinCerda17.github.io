@@ -42,21 +42,21 @@
   "crias": 13
  },
  "botanica": {
-  "plantas": 74,
-  "colecciones": 8,
+  "plantas": 132,
+  "colecciones": 9,
   "voces": 46,
   "lecciones": 10,
   "corta": 25,
   "larga": 40,
   "mes1": "mayo",
-  "mes1N": 32,
+  "mes1N": 60,
   "mes2": "abril",
-  "mes2N": 30,
-  "mayoFlor": 32,
-  "mayoFruto": 15,
-  "octubreFlor": 14,
-  "octubreFruto": 40,
-  "laminas": 359
+  "mes2N": 54,
+  "mayoFlor": 60,
+  "mayoFruto": 30,
+  "octubreFlor": 30,
+  "octubreFruto": 69,
+  "laminas": 643
  },
  "espacio": {
   "naves": 29,

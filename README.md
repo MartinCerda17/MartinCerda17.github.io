@@ -6,7 +6,7 @@ Cuatro salas interactivas en español para explorar en casa o en la escuela. En 
 
 - [Meridiano](https://martincerda17.github.io/meridiano/) es un globo con fichas de países, recursos, rutas comerciales y 30 imperios y culturas que crecen en el mapa con sus ejércitos y sus barcos. [Código](https://github.com/MartinCerda17/meridiano)
 - [Mesozoico](https://martincerda17.github.io/mesozoico/) son cuatro valles con 32 dinosaurios y las plantas de su tiempo. Puedes caminar entre ellos, alimentarlos, hacerlos rugir y ver qué hacen de noche. [Código](https://github.com/MartinCerda17/mesozoico)
-- [Botánica](https://martincerda17.github.io/botanica/) es un jardín con 74 plantas que cambia con los meses. Se estudian por dentro: tronco, hoja, flor y fruto. [Código](https://github.com/MartinCerda17/botanica)
+- [Botánica](https://martincerda17.github.io/botanica/) es un jardín con 132 plantas que cambia con los meses. Se estudian por dentro: tronco, hoja, flor y fruto. [Código](https://github.com/MartinCerda17/botanica)
 - [Espacio](https://martincerda17.github.io/espacio/) muestra los planetas donde están hoy, eclipses, cometas y misiones por fecha, y se aleja hasta ver la Vía Láctea completa.
 - El [mapa de dinosaurios](https://martincerda17.github.io/meridiano/#dinos) une dos salas. Muestra dónde aparecieron los fósiles y mueve los continentes hasta la época de cada especie.
 

@@ -28,7 +28,7 @@ export const SALA = {
         ['Clase', '{{botanica.lecciones|Letra}} lecciones de {{botanica.corta}} a {{botanica.larga}} minutos, de primaria a secundaria. La escena se mueve sola y la guía docente se imprime.'],
       ] },
       { fotos: [2, ['botanica-flor', 'La flor del maracuyá desarmada, con sus piezas separadas', 'La flor del maracuyá, desarmada'], ['botanica-desierto', 'Saguaros, nopales y magueyes en flor con luz de tarde', 'El desierto en julio, al atardecer']] },
-      { caja: ['Para lucirte', ['Pon julio, toca «El lago», escoge la noche y baja a caminar: ahí están las luciérnagas.', 'En el estudio, los botones ‹ y › pasan a otra planta y dejan la misma parte: así comparas.', 'Si a una planta no le toca florecer, «Verla en flor» lleva el jardín a su mes.', 'Ordena el Herbario por «Parentesco» y mira en qué orden aparecieron semillas y flores.', 'El dado, «Sorpréndeme», te lleva a una planta al azar.']] },
+      { caja: ['Para lucirte', ['Pon julio, toca «El lago», escoge la noche y baja a caminar: ahí están las luciérnagas.', 'En el estudio, los botones ‹ y › pasan a otra planta y dejan la misma parte: así comparas.', 'Entra al invernadero de «Raras y carnívoras»: ahí vive la flor más apestosa.', 'Ordena el Herbario por «Parentesco» y mira en qué orden aparecieron semillas y flores.', 'El dado, «Sorpréndeme», te lleva a una planta al azar.']] },
       { parrafo: '<span style="display:block;margin-top:.16in;font-size:9.6pt"><b>Lo que es dibujo.</b> Cada planta es un dibujo ideal: la de tu calle es distinta. Los meses de flor y fruto son los habituales del lugar que dice su ficha. Y nunca comas una planta silvestre si no la identificó alguien que la conoce bien.</span>' },
     ],
   ],

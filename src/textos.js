@@ -23,7 +23,7 @@ export const SALAS = [
   },
   {
     id: 'botanica', nombre: 'Botánica', lema: 'Un jardín que puedes abrir por dentro', tinte: '#8fdc9a', fondo: '#f7f2e4', giro: 0.1,
-    texto: 'Setenta y cuatro plantas que cambian con los meses. Ábreles la raíz, el tronco, la flor y el fruto, y mira qué hay adentro.',
+    texto: 'Son {{botanica.plantas}} plantas que cambian con los meses. Ábreles la raíz, el tronco, la flor y el fruto, y mira qué hay adentro.',
     curiosas: [
       { id: 'jacaranda', donde: 'jacaranda', pregunta: '¿Quién pintó de morado las calles de México?', respuesta: 'Un jardinero japonés, Tatsugoro Matsumoto. Propuso plantar jacarandas, que son de Sudamérica, y hoy florecen entre febrero y abril.', ir: '#jacaranda', mas: 'Abrir la jacaranda' },
       { id: 'girasol', donde: 'girasol', pregunta: '¿Cuántas flores hay en un girasol?', respuesta: 'Más de mil en los grandes. Lo que llamas flor es un ramo: cada puntito del centro es una flor completa.', ir: '#girasol', mas: 'Contar sus espirales' },
