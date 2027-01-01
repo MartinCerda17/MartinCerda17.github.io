@@ -5,7 +5,7 @@ export const BIENVENIDA = FRASES.join(' ')
 export const SALAS = [
   {
     id: 'meridiano', nombre: 'Meridiano', lema: 'La Tierra de hoy y la de los imperios', tinte: '#4f9dff', fondo: '#06121f', giro: -1.1,
-    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: {{meridiano.relatos|ellos}} imperios y culturas crecen y se acaban frente a ti.',
+    texto: 'Toca un país y mira de qué vive, qué vende y a dónde lo manda. Después retrocede en el tiempo: {{meridiano.relatos|ellos}} imperios y culturas crecen y se acaban frente a ti. A {{meridiano.escenas|letra}} de esos momentos puedes entrar y mirar alrededor.',
     curiosas: [
       { id: 'aguacate', donde: [19.4, -102], pregunta: '¿A dónde se van los aguacates de México?', respuesta: 'De cada diez dólares que México ganó con ellos en 2024, casi nueve vinieron de Estados Unidos. Pero también llegaron a Japón, a Kuwait y a otros cincuenta países.', ir: '#comercio/MEX/080440/exp', mas: 'Seguir sus rutas' },
       { id: 'roma', donde: [41.9, 12.5], pregunta: '¿Quién fue el último emperador de Roma?', respuesta: 'En Occidente, Rómulo Augústulo, que era casi un niño. En el año 476, un jefe militar le quitó el trono. Al oriente, el Imperio siguió casi mil años más.', ir: '#historia/romano', mas: 'Ver crecer a Roma' },
@@ -50,7 +50,7 @@ export const COSAS = {
 export const CLASE = [
   { sala: 'botanica', lista: [['¿Quién visita a las flores?', '3.º de primaria a secundaria · 30\u00a0min', '#clase/visitantes'], ['¿Cómo comen las plantas?', '4.º de primaria a secundaria · 35\u00a0min', '#clase/comida'], ['La milpa: un equipo de plantas', '3.º a 6.º de primaria · 30\u00a0min', '#clase/milpa']] },
   { sala: 'mesozoico', lista: [['¿Cuánto saben del Mesozoico?', 'Reto de cinco preguntas en equipo', '#clase'], ['¿Quién era más largo que un T. rex?', 'Comparar tamaños', '#comparar'], ['¿Qué plantas había en cada época?', 'Flora de tres periodos', '#plantas']] },
-  { sala: 'meridiano', lista: [['¿A dónde viajan los aguacates de México?', 'Rutas de comercio', '#comercio/MEX/080440/exp'], ['¿Cuánto carbonato de litio viaja de Chile a China?', 'Línea del tiempo', '#comercio/CHL/283691/exp/CHL-CHN/2017'], ['¿Cómo creció y cómo cayó Tenochtitlan?', 'Historia del Imperio mexica', '#historia/mexica']] },
+  { sala: 'meridiano', lista: [['¿A dónde viajan los aguacates de México?', 'Rutas de comercio', '#comercio/MEX/080440/exp'], ['¿Qué se sabe y qué se imaginó de la batalla de Qadesh?', 'Escena de 360° con sus fuentes', '#historia/egipto/-1274/dentro'], ['¿Cómo creció y cómo cayó Tenochtitlan?', 'Historia del Imperio mexica', '#historia/mexica']] },
   { sala: 'espacio', lista: [['¿Por qué se hizo de noche a mediodía en 2024?', 'El eclipse total que cruzó México', '#suceso/eclipse-mexico-2024'], ['¿Cuánto tarda un mensaje en llegar a la Voyager 1?', 'Distancias medidas con luz', '#voyager-1'], ['¿Qué pasa si una roca choca con un planeta?', 'Experimento para predecir y probar', '#roca']] },
 ]
 // Las dos guías en PDF. El archivo, su nombre y su peso están en src/comun/pdf.js; los hace y los actualiza `npm run guias`.
