@@ -24,7 +24,7 @@ export const SALA = {
         ['Explorar', 'El globo y la ficha de cada país; en Países está la lista completa. Un segundo toque abre sus estados, con sus vecinos y el país que mide casi lo mismo.'],
         ['Recursos', '{{meridiano.recursos|Letra}}, de minerales y energía a alimentos y bosques, con su modelo 3D y los países que destacan.'],
         ['Comercio', 'Escoge un país, un producto y un año. Los arcos dicen a quién le vende y a quién le compra.'],
-        ['Historia', 'Reproduce el viaje de {{meridiano.imperios}} imperios y {{meridiano.culturas}} culturas. «La caída» cuenta qué fue de cada uno. «El mundo en el año…» los junta en una misma fecha.'],
+        ['Historia', 'Reproduce el viaje de {{meridiano.imperios}} imperios y {{meridiano.culturas}} culturas. «La caída» cuenta qué fue de cada uno. «El mundo en el año…» los junta en una misma fecha. Si un momento dice «Entra», ábrelo: lo ves por dentro, en 360°. Es una reconstrucción hecha con IA.'],
         ['Dinosaurios', 'Regresa los continentes a su lugar de entonces, toca la llama para ver caer el asteroide y juega a adivinar dónde los encontraron.'],
         ['Comparar', 'Dos países lado a lado, con el último año que tienen en común. Toca una cifra y mira cómo cambió con los años.'],
         ['Estudiar', 'Rondas de cinco preguntas hechas con los datos del atlas.'],
