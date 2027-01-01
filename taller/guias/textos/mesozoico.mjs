@@ -22,7 +22,7 @@ export const SALA = {
     [
       { sub: 'Qué puedes hacer' },
       { secciones: [
-        ['Su ficha', 'Cuánto medía, qué comía, con quién vivía y qué dicen sus fósiles. Kate cuenta la historia de {{mesozoico.voces}}. En {{mesozoico.crias}}, «La cría» te lleva con el más chico de la manada.'],
+        ['Su ficha', 'Cuánto medía, qué comía, con quién vivía y qué dicen sus fósiles. Kate cuenta la historia de {{mesozoico.voces}}. En {{mesozoico.crias}}, «La cría» te lleva con el más chico de la manada. En el celular, jálala hacia arriba para leerla.'],
         ['Verlo de cerca', 'Haz que ruja, dale de comer, tócalo para acariciarlo o pon lluvia y noche.'],
         ['En 3D', 'Gíralo sobre un piso de cuadros de un metro. Los números explican sus partes.'],
         ['Catálogos', 'Los {{mesozoico.dinos}} dinosaurios se buscan por nombre, dieta o país: prueba «mongolia». Las {{mesozoico.plantas}} plantas, por nombre.'],

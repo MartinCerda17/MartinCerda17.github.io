@@ -1,6 +1,7 @@
 // Dibujos para colorear y retratos con fondo blanco, hechos con los mismos dinosaurios de Mesozoico. Quedan en fuentes/guias.
 //   node taller/guias/dibujos.mjs            todos
 //   node taller/guias/dibujos.mjs tyrannosaurus
+import { cierra } from '../cierra.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -49,5 +50,5 @@ try {
     ;[id, id + '-linea'].forEach((n, i) => { fs.writeFileSync(`${SALE}${n}.jpg`, Buffer.from(jpg[i], 'base64')); console.log(n, Math.round(jpg[i].length * 0.75 / 1000), 'kB') })
     } catch (e) { process.exitCode = 1; console.log(`Error: ${id}: ${e.message}`) }
   }
-} catch (e) { console.log(`Error: ${e.message}`); process.exitCode = 1 } finally { await Promise.race([chrome.close(), new Promise((r) => setTimeout(r, 1500))]); chrome.process()?.kill('SIGKILL'); fs.rmSync(tmp, { recursive: true }) }
+} catch (e) { console.log(`Error: ${e.message}`); process.exitCode = 1 } finally { await cierra(chrome); fs.rmSync(tmp, { recursive: true }) }
 process.exit()

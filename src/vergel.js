@@ -46,6 +46,7 @@ export async function vergel(R, { q, pausa }) {
   D.bov.malla.visible = false; D.pon({ hora: 10, azimut: -52, era: 1, agua: 0, dorado: 0.12 })
   for (const [n, o] of [['pasto', { seco: 0.03, col: ['#43602a', '#6a8b3c', '#93ad54'] }], ['hojarasca', {}], ['grava', { col: ['#8f8064', '#cdbd9c'], base: ['#6e604a', '#a08e70', '#bcab8a'] }], ['barro', { col: ['#2b1f16', '#4c382a', '#634d3a'], piedras: 160 }]]) { suelos.push(suelo(R, n, o, q.suelo)); await pausa() }
   const G = terreno(R, { lado: LADO, semilla: 9, ondula: 0, menudo: 1.6, borde: 0, bulto: 0.03, vega: 2.6, hondo: 1.5, lagos: [{ x: LAGO[0], z: LAGO[1], r: 2.9, n: 5 }], plano: [{ x: 0, z: 0, r: 20, y: 0.75 }], dibujo: plano(), sotobosque: 0.12, verdor: [0.05, 0.075, 0.025, 0], escala: [2.6, 3, 2.2, 2.8] }, { suelos, malla: 128, mapa: 256 })
+  suelos.forEach((x) => x.libera()) // el terreno ya tiene su copia
   await pausa()
   const I = isla(G, { R: RA, cy: CY, capas: CAPAS, dibujo: raices() }), A = agua(G, D); S.add(I.suelo, I.cuerpo, A)
   const B = bosque(S, R, { px: 64 }), r = semilla(77), tapa = []

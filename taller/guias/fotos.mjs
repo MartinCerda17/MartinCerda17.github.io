@@ -2,6 +2,7 @@
 //   node taller/guias/fotos.mjs            todas
 //   node taller/guias/fotos.mjs espacio    solo las que empiezan así; con «=espacio», solo esa
 // Las cinco carpetas deben estar juntas y compiladas. Comercio necesita servidor: Meridiano se abre con el suyo.
+import { cierra } from '../cierra.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -50,5 +51,5 @@ try {
   } }))
   // Se vuelve a leer al final: si se toman fotos en dos ventanas a la vez, ninguna borra lo de la otra.
   fs.writeFileSync(DATOS, JSON.stringify({ ...(fs.existsSync(DATOS) && JSON.parse(fs.readFileSync(DATOS))), ...PLANOS }))
-} finally { await Promise.race([chrome.close(), espera(2000)]); chrome.process()?.kill('SIGKILL'); atlas?.server.close(); atlas?.server.closeAllConnections() }
+} finally { await cierra(chrome, 2000); atlas?.server.close(); atlas?.server.closeAllConnections() }
 process.exit(process.exitCode || 0)

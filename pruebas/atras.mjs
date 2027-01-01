@@ -4,13 +4,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import puppeteer from 'puppeteer-core'
-import { assert, espera, fin } from './base.mjs'
+import { alSalir, assert, espera, fin } from './base.mjs'
 import { MUSEO } from '../taller/guias/museo.mjs'
 const LLEGA = {
   museo: ['mesozoico', 'inicio'], meridiano: ['pais/JPN', 'dinos/tyrannosaurus', 'historia/cartago/-218', 'estados/MEX/jalisco'], mesozoico: ['stegosaurus', 'stegosaurus/cerca', 'clase'],
   botanica: ['jacaranda', 'sauce/planta', 'herbario'], espacio: ['saturno', 'suceso/eclipse-mexico-1991', 'mundos'],
 }
-const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--allow-file-access-from-files', '--mute-audio'] }); process.on('exit', () => chrome.process()?.kill('SIGKILL'))
+const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--allow-file-access-from-files', '--mute-audio'] }); alSalir(chrome)
 const mal = [], ANTES = 'data:text/html,<title>antes</title>antes'
 async function pagina(id, antes, movil) {
   const s = MUSEO[id], p = await (await chrome.createBrowserContext()).newPage(), q = id === 'meridiano' ? '?pruebas' : '?nivel=0'

@@ -2,6 +2,7 @@
 // Queda en fuentes/guias/salas.json. Así la Guía y la hoja «Cómo se maneja» de la sala siempre dicen lo mismo.
 //   node taller/guias/vivo.mjs            todas
 //   node taller/guias/vivo.mjs espacio    solo esa
+import { cierra } from '../cierra.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -27,5 +28,5 @@ try {
     } catch (e) { process.exitCode = 1; console.log(`Error: ${id}: ${/exceeded/.test(e.message) ? 'no terminó de abrir' : e.message}${roto.length ? ` · la sala dijo: ${roto[0]}` : ''}`) }
   }))
   fs.writeFileSync('fuentes/guias/salas.json', JSON.stringify({ ...lee('salas.json'), ...hoy }, null, 1) + '\n')
-} finally { await Promise.race([chrome.close(), new Promise((r) => setTimeout(r, 2000))]); chrome.process()?.kill('SIGKILL') }
+} finally { await cierra(chrome, 2000) }
 process.exit(process.exitCode || 0)

@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import http from 'node:http'
 import path from 'node:path'
 import puppeteer from 'puppeteer-core'
-import { assert, espera, fin } from './base.mjs'
+import { alSalir, assert, espera, fin } from './base.mjs'
 const CARPETA = { meridiano: 'Meridiano', mesozoico: 'Mesozoico', botanica: 'Botanica', espacio: 'Espacio' }, TIPO = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', m4a: 'audio/mp4' }
 for (const c of Object.values(CARPETA)) if (!process.env.URL && !fs.existsSync(`../${c}/docs/index.html`)) fin('sin la carpeta ' + c)
 // Las mismas rutas que en línea: la portada en la raíz y cada sala en su carpeta.
@@ -14,7 +14,7 @@ const servidor = http.createServer((q, r) => {
 })
 await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok)); const U = process.env.URL || `http://localhost:${servidor.address().port}/`
 // La regla real de Chrome: sin un toque, nada suena.
-const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=document-user-activation-required'] }); process.on('exit', () => chrome.process()?.kill('SIGKILL'))
+const chrome = await puppeteer.launch({ headless: true, executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--no-first-run', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=document-user-activation-required'] }); alSalir(chrome)
 const errores = []
 // Cada persona llega con el navegador limpio. Se pregunta sin «gesto», porque las consultas de puppeteer cuentan como un toque.
 async function persona() {

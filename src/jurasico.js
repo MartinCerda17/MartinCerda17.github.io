@@ -51,6 +51,7 @@ export async function jurasico(R, { q, pausa, ligeros }) {
   // El sendero da la vuelta completa: por ahí camina el gigante.
   const aro = Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * TAU; return [VUELTA * sin(a), VUELTA * cos(a)] })
   const G = terreno(R, { lado: 58, semilla: 23, ondula: 0, menudo: 5, borde: 0, bulto: 0.22, vega: 7, hondo: 1.4, lagos: [{ x: 6.4, z: 5.6, r: 5.4, n: 6 }], plano: [{ x: -4, z: -5, r: 9, y: 2.3 }], veredas: [{ puntos: aro, cierra: true, ancho: 1.5 }], claros: [{ x: -14, z: 12, r: 15 }, { x: 16, z: -8, r: 15 }, { x: 3, z: 15, r: 9 }, { x: -12, z: -12, r: 12 }], verdor: [0.045, 0.075, 0.022, 0.85], sotobosque: 0.6, escala: [3.6, 3.4, 3.2, 3.6] }, { suelos, malla: 160, mapa: 256 })
+  suelos.forEach((x) => x.libera()) // el terreno ya tiene su copia
   await pausa()
   const I = isla(G, { R: RA, cy: CY, capas: CAPAS, dibujo: fosil() }), A = agua(G, D, { fondo: '#2c3a24' }); S.add(I.suelo, I.cuerpo, A)
   const B = bosque(S, R, { px: 64 }), r = semilla(41), tapa = []

@@ -1,6 +1,7 @@
 // Retrata las esferas para la primera vista (y para quien no tiene 3D) y arma la imagen que se comparte en redes.
 // node taller/fotos.mjs            todas. Compila antes, para no retratar la versión anterior, y después, para que la página use las nuevas
 // node taller/fotos.mjs espacio    solo esa esfera y la imagen para redes
+import { cierra } from './cierra.mjs'
 import puppeteer from 'puppeteer-core'
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -29,5 +30,5 @@ try {
   await p.close()
   const q = await abre(1200, 630, 1); await q.addStyleTag({ content: '.barra nav,.rotulo a,.rotulo p,.borde,.saludo .voz{display:none!important}' }); await new Promise((r) => setTimeout(r, 1800))
   await q.screenshot({ path: 'docs/museo.jpg', type: 'jpeg', quality: 84 }); console.log('museo.jpg', Math.round(fs.statSync('docs/museo.jpg').size / 1000), 'kB')
-} finally { await Promise.race([b.close(), new Promise((r) => setTimeout(r, 1500))]); b.process()?.kill('SIGKILL') }
+} finally { await cierra(b) }
 compila()

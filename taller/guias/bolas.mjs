@@ -1,4 +1,5 @@
 // Las esferas de la portada, en chico y sobre blanco, para las hojas del Cuaderno.
+import { cierra } from '../cierra.mjs'
 import fs from 'node:fs'
 import puppeteer from 'puppeteer-core'
 import { IDS } from './museo.mjs'
@@ -13,5 +14,5 @@ try {
     fs.writeFileSync(`fuentes/guias/bola-${id}.jpg`, Buffer.from(j, 'base64')); console.log('bola-' + id, Math.round(j.length * 0.75 / 1000), 'kB')
     } catch (e) { process.exitCode = 1; console.log(`Error: bola-${id}: ${e.message || 'no se pudo leer su esfera'}`) }
   }
-} finally { await Promise.race([chrome.close(), new Promise((r) => setTimeout(r, 1500))]); chrome.process()?.kill('SIGKILL') }
+} finally { await cierra(chrome) }
 process.exit(process.exitCode || 0)

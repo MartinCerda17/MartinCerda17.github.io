@@ -21,7 +21,7 @@ export const SALA = {
     [
       { sub: 'Qué puedes abrir' },
       { secciones: [
-        ['Ficha', 'La historia de la planta, su calendario, de dónde viene, quién lleva su polen y, si hace falta, un aviso de cuidado. En {{botanica.voces}} plantas, Kate te la cuenta.'],
+        ['Ficha', 'La historia de la planta, su calendario, de dónde viene, quién lleva su polen y, si hace falta, un aviso de cuidado. En {{botanica.voces}} plantas, Kate te la cuenta. En el celular, jálala hacia arriba.'],
         ['Por dentro', '«Estudiar por dentro» la pone sola sobre papel: planta, tronco, hoja, flor y fruto. Puedes hacerla crecer desde semilla e imprimir una hoja de trabajo.'],
         ['Herbario', 'Las {{botanica.plantas}} en láminas. Busca por nombre, familia o lugar, y filtra las de México, los árboles o las que se comen.'],
         ['Laboratorio', 'Inventa una flor, maneja una fábrica de azúcar, acomoda semillas, sé detective de hojas y adivina qué parte te comes.'],
